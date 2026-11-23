@@ -181,14 +181,12 @@ final class ClientProxy
         $raw = curl_exec($ch);
         if ($raw === false) {
             $error = curl_error($ch);
-            curl_close($ch);
             $this->respondWithNetworkError($error);
             return;
         }
 
         $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $headerSize = (int) curl_getinfo($ch, CURLINFO_HEADER_SIZE);
-        curl_close($ch);
 
         $rawHeaders = substr($raw, 0, $headerSize);
         $responseBody = substr($raw, $headerSize);
@@ -373,7 +371,6 @@ final class ClientProxy
         $ok = curl_exec($ch);
         $curlErrno = curl_errno($ch);
         $curlError = curl_error($ch);
-        curl_close($ch);
 
         if ($ok === false && !$headersFlushed) {
             // A kapcsolat MÉG a válasz-fejlécek előtt szakadt meg — ugyanúgy

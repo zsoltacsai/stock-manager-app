@@ -346,7 +346,6 @@ final class UpdateEndpointsHttpTest extends TestCase
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $headerSize = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
-        curl_close($ch);
 
         $body = substr($raw, $headerSize);
         $json = json_decode($body, true);

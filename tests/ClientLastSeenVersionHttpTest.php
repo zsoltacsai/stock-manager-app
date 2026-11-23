@@ -152,7 +152,6 @@ final class ClientLastSeenVersionHttpTest extends TestCase
         curl_setopt_array($ch, [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10]);
         $body = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $json = json_decode((string) $body, true);
         return ['status' => $status, 'json' => is_array($json) ? $json : null, 'body' => $body];
     }
@@ -223,7 +222,6 @@ final class ClientLastSeenVersionHttpTest extends TestCase
         curl_setopt($ch, CURLOPT_HTTPHEADER, $hdrLines);
         $raw = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $json = json_decode((string) $raw, true);
         return ['status' => $status, 'json' => is_array($json) ? $json : null, 'body' => $raw];
     }

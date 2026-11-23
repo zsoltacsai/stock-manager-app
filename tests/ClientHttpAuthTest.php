@@ -214,7 +214,6 @@ final class ClientHttpAuthTest extends TestCase
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $headerSize = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
-        curl_close($ch);
 
         $rawHeaders = substr($raw, 0, $headerSize);
         $bodyOut = substr($raw, $headerSize);

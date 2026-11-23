@@ -490,11 +490,9 @@ final class OllamaProvisioner
         $response = curl_exec($ch);
         if ($response === false) {
             $errno = curl_errno($ch);
-            curl_close($ch);
             throw new AiProviderException('Kapcsolódási hiba.', $errno === CURLE_OPERATION_TIMEDOUT ? 'timeout' : 'unavailable');
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         if ($status >= 400) {
             throw new AiProviderException("HTTP hiba ($status).", 'http_error');
         }
@@ -520,11 +518,9 @@ final class OllamaProvisioner
         $response = curl_exec($ch);
         if ($response === false) {
             $errno = curl_errno($ch);
-            curl_close($ch);
             throw new AiProviderException('Kapcsolódási hiba.', $errno === CURLE_OPERATION_TIMEDOUT ? 'timeout' : 'unavailable');
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         if ($status >= 400) {
             throw new AiProviderException("HTTP hiba ($status).", 'http_error');
         }
@@ -557,7 +553,6 @@ final class OllamaProvisioner
         ]);
         $ok = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         fclose($fp);
         if ($ok === false || $status >= 400) {
             @unlink($destPath);

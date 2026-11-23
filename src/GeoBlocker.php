@@ -227,7 +227,6 @@ class GeoBlocker
         ]);
         $response = curl_exec($ch);
         $failed = curl_errno($ch) !== 0;
-        curl_close($ch);
 
         if ($failed || $response === false) {
             return null;

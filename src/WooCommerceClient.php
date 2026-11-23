@@ -298,7 +298,6 @@ class WooCommerceClient
         if ($response === false) {
             $errno = curl_errno($ch);
             $err = curl_error($ch);
-            curl_close($ch);
             // Minden cURL-szintű átviteli hiba (DNS-feloldás sikertelen,
             // kapcsolódás sikertelen, időtúllépés, TLS-hiba stb.) ÁTMENETI-
             // nek tekintett — lásd WooCommerceRequestException docblockja.
@@ -315,7 +314,6 @@ class WooCommerceClient
         }
 
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         $decoded = json_decode($response, true);
 

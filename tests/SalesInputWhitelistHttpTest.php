@@ -90,7 +90,6 @@ final class SalesInputWhitelistHttpTest extends TestCase
         curl_setopt_array($ch, [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_RETURNTRANSFER => true, CURLOPT_HTTPHEADER => $h, CURLOPT_TIMEOUT => 30, CURLOPT_COOKIEJAR => self::$jar, CURLOPT_COOKIEFILE => self::$jar]);
         $out = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $json = json_decode((string) $out, true);
         return ['status' => $status, 'body' => (string) $out, 'json' => is_array($json) ? $json : null];
     }

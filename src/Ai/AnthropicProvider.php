@@ -465,11 +465,9 @@ final class AnthropicProvider implements AiProviderInterface, AiStreamingProvide
         if ($ok === false && !$aborted) {
             $errno = curl_errno($ch);
             $err = curl_error($ch);
-            curl_close($ch);
             $kind = $errno === CURLE_OPERATION_TIMEDOUT ? 'timeout' : 'unavailable';
             throw new AiProviderException("Az Anthropic API nem érhető el vagy nem válaszolt időben ($err).", $kind);
         }
-        curl_close($ch);
         // Egy stream ELŐTTI HTTP-hiba (pl. 401/429) esetén az Anthropic
         // NEM SSE-t, hanem egy sima JSON hibaválaszt ad — mivel a
         // WRITEFUNCTION ekkor is megkapja a bájtokat, a hívó (chatStream())
@@ -510,13 +508,11 @@ final class AnthropicProvider implements AiProviderInterface, AiStreamingProvide
         if ($response === false) {
             $errno = curl_errno($ch);
             $err = curl_error($ch);
-            curl_close($ch);
             $kind = $errno === CURLE_OPERATION_TIMEDOUT ? 'timeout' : 'unavailable';
             throw new AiProviderException("Az Anthropic API nem érhető el vagy nem válaszolt időben ($err).", $kind);
         }
 
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         $decoded = json_decode((string) $response, true);
 
@@ -551,12 +547,10 @@ final class AnthropicProvider implements AiProviderInterface, AiStreamingProvide
         if ($response === false) {
             $errno = curl_errno($ch);
             $err = curl_error($ch);
-            curl_close($ch);
             $kind = $errno === CURLE_OPERATION_TIMEDOUT ? 'timeout' : 'unavailable';
             throw new AiProviderException("Az Anthropic API nem érhető el ($err).", $kind);
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $decoded = json_decode((string) $response, true);
         if ($status >= 400) {
             $kind = ($status === 401 || $status === 403) ? 'auth_error' : 'http_error';

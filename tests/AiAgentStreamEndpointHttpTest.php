@@ -233,7 +233,6 @@ PHP);
         if ($body === false) { self::fail('curl hiba: ' . curl_error($ch)); }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $contentType = (string) curl_getinfo($ch, CURLINFO_CONTENT_TYPE);
-        curl_close($ch);
         $json = json_decode((string) $body, true);
         return ['status' => $status, 'body' => $body, 'content_type' => $contentType, 'json' => is_array($json) ? $json : null];
     }

@@ -193,7 +193,6 @@ PHP);
         $ch = self::handle($method, $path, $json, $headers, $jar);
         $body = (string) curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $decoded = json_decode($body, true);
         return ['status' => $status, 'body' => $body, 'json' => is_array($decoded) ? $decoded : null];
     }

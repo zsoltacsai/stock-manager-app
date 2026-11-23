@@ -178,7 +178,6 @@ class GitHubReleaseClient
         $err = curl_error($ch);
         $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $effectiveUrl = (string) curl_getinfo($ch, CURLINFO_EFFECTIVE_URL);
-        curl_close($ch);
         fclose($fh);
 
         $effectiveHost = parse_url($effectiveUrl, PHP_URL_HOST) ?: '';
@@ -228,11 +227,9 @@ class GitHubReleaseClient
         ]);
         $body = curl_exec($ch);
         if ($body === false) {
-            curl_close($ch);
             return ['status' => 0, 'body' => ''];
         }
         $status = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         return ['status' => $status, 'body' => (string) $body];
     }
 }

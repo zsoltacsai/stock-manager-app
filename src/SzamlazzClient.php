@@ -272,12 +272,10 @@ class SzamlazzClient
         $raw = curl_exec($ch);
         if ($raw === false) {
             $err = curl_error($ch);
-            curl_close($ch);
             throw new RuntimeException("Szamlazz.hu request failed: $err");
         }
 
         $headerSize = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
-        curl_close($ch);
 
         $rawHeaders = substr($raw, 0, $headerSize);
         $body       = substr($raw, $headerSize);

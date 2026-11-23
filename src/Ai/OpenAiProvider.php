@@ -547,11 +547,9 @@ final class OpenAiProvider implements AiProviderInterface, AiStreamingProviderIn
         if ($ok === false && !$aborted) {
             $errno = curl_errno($ch);
             $err = curl_error($ch);
-            curl_close($ch);
             $kind = $errno === CURLE_OPERATION_TIMEDOUT ? 'timeout' : 'unavailable';
             throw new AiProviderException("Az OpenAI API nem érhető el vagy nem válaszolt időben ($err).", $kind);
         }
-        curl_close($ch);
         if ($status >= 400) {
             throw new AiProviderException("Az OpenAI API hibát adott vissza (HTTP $status) streamelés előtt.", $status === 401 || $status === 403 ? 'auth_error' : ($status === 429 ? 'rate_limit' : 'http_error'));
         }
@@ -573,13 +571,11 @@ final class OpenAiProvider implements AiProviderInterface, AiStreamingProviderIn
         if ($response === false) {
             $errno = curl_errno($ch);
             $err = curl_error($ch);
-            curl_close($ch);
             $kind = $errno === CURLE_OPERATION_TIMEDOUT ? 'timeout' : 'unavailable';
             throw new AiProviderException("Az OpenAI API nem érhető el vagy nem válaszolt időben ($err).", $kind);
         }
 
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         $decoded = json_decode((string) $response, true);
 
@@ -614,12 +610,10 @@ final class OpenAiProvider implements AiProviderInterface, AiStreamingProviderIn
         if ($response === false) {
             $errno = curl_errno($ch);
             $err = curl_error($ch);
-            curl_close($ch);
             $kind = $errno === CURLE_OPERATION_TIMEDOUT ? 'timeout' : 'unavailable';
             throw new AiProviderException("Az OpenAI API nem érhető el ($err).", $kind);
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $decoded = json_decode((string) $response, true);
         if ($status >= 400) {
             $kind = ($status === 401 || $status === 403) ? 'auth_error' : 'http_error';

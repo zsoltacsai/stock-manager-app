@@ -75,6 +75,10 @@ final class OllamaProvisionerTest extends TestCase
 
     public function testInstalledBinaryIsDetectedCorrectly(): void
     {
+        if (PHP_OS_FAMILY !== 'Windows') {
+            $this->markTestSkipped('Csak Windowson fut.');
+        }
+
         $fakeAppData = self::$root . '/appdata-installed-' . bin2hex(random_bytes(4));
         mkdir($fakeAppData . '/Programs/Ollama', 0775, true);
         file_put_contents($fakeAppData . '/Programs/Ollama/ollama.exe', 'stub-binary');
@@ -211,6 +215,10 @@ PHP);
 
     public function testDetectStatusCombinesAllChecksInOneCall(): void
     {
+        if (PHP_OS_FAMILY !== 'Windows') {
+            $this->markTestSkipped('Csak Windowson fut.');
+        }
+
         $stub = self::startOllamaStub();
         self::setOllamaStubControl($stub['root'], ['version' => '0.34.3', 'models' => [['name' => 'qwen3:8b']]]);
         $fakeAppData = self::$root . '/appdata-status-' . bin2hex(random_bytes(4));

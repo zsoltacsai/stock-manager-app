@@ -29,8 +29,8 @@ Beérkező eladások).
 
 ## Követelmények
 
-- PHP 8.1+ (fejlesztve és tesztelve **PHP 8.3** ellen — ugyanaz a verzió,
-  amit a telepítési útmutató (`install.txt`) is használ), a következő
+- PHP 8.5+ (minimum; az új környezet Dockerben fut, a PHP 8.5-öt a
+  konténer adja, lásd `Dockerfile` és `compose.yaml`), a következő
   kiterjesztésekkel: `curl`, `xmlwriter`, `fileinfo`, `mbstring`, `gd`,
   `zip`, `openssl`, `sqlite3`, plusz `pdo_sqlite` (alapértelmezett) vagy
   `pdo_mysql` (ha MySQL-re váltasz — lásd lentebb). Ugyanezt a listát

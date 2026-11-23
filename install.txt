@@ -136,7 +136,7 @@ telepítéshez, hibaelhárításhoz, vagy ha külön szeretnéd érteni/
 irányítani az egyes lépéseket, kövesd az alábbiakat.)
 
 - Windows 10/11
-- PHP 8.1 vagy újabb (ez az útmutató PHP 8.3-mal lett tesztelve)
+- PHP 8.5 vagy újabb
 - Az alábbi PHP-kiterjesztések bekapcsolva:
     pdo_sqlite, sqlite3    -> az adatbázishoz (alapértelmezett, SQLite)
     pdo_mysql              -> CSAK akkor kell, ha az 5. pontban MySQL-t
@@ -170,7 +170,7 @@ Ha a gépen még nincs PHP:
 
   a) Legegyszerűbb: winget-tel (ha elérhető és nem 404-el a csomag)
 
-       winget install --id PHP.PHP.8.3 -e
+       winget install --id PHP.PHP.8.5 -e
 
      Ha ez hibát dob (előfordul, hogy a winget-katalógus egy már nem
      létező verziószámra mutat), töltsd le kézzel a következő lépésben
@@ -179,8 +179,8 @@ Ha a gépen még nincs PHP:
   b) Kézzel, hivatalos forrásból (ez működött nálam biztosan):
 
      1. Nyisd meg: https://windows.php.net/download/
-     2. Töltsd le a "VS16 x64 Thread Safe" ZIP-et (pl.
-        php-8.3.xx-Win32-vs16-x64.zip — a Thread Safe (TS) verzió kell,
+     2. Töltsd le a "VS17 x64 Thread Safe" ZIP-et (pl.
+        php-8.5.xx-Win32-vs17-x64.zip — a Thread Safe (TS) verzió kell,
         ez a "php -S" beépített szerverhez szükséges)
      3. Csomagold ki pl. ide: C:\tools\php83
      4. Másold át a mellékelt php.ini-development fájlt php.ini néven

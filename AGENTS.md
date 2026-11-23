@@ -32,7 +32,8 @@ Időzóna: Europe/Budapest. Pénznem: Ft.
 ## Futtatás és tesztelés
 
 - Jelenlegi követelmény a README szerint PHP 8.1+, fejlesztve és tesztelve PHP 8.3 ellen. **Döntés (2026-11-24): az induló és minimum PHP verzió 8.5**, ez alatti verziót nem támogatunk. Az átállás a 0–1. szakasz feladata (README, telepítő, ellenőrzések frissítése). Minden új kód `declare(strict_types=1)`-et használ.
-- Fejlesztői szerver, a projekt gyökeréből: `php -S localhost:8080 -t webroot`
+- **Döntés (2026-11-24): az új rendszer Dockerben fut**, a PHP 8.5 környezetet a konténer adja, a gazdagépen nem kell PHP. Az 1. szakasz része a `Dockerfile` és a `compose.yaml` (PHP 8.5, tesztfuttatás a konténerben). A tesztek és a fejlesztői szerver parancsai ezután `docker compose run`/`up` alakban futnak.
+- Fejlesztői szerver Docker nélkül (a mostani kódhoz), a projekt gyökeréből: `php -S localhost:8080 -t webroot`
 - A felhasználó gépén (Windows) a PHP jelenleg `C:\tools\php83\php.exe`.
 - Adatbázis: SQLite alapból (`data/`), MySQL-re átállítható. Sémák: `schema.sql`, `schema.mysql.sql`.
 - Első beállítás: `webroot/install.php`, Windows telepítő: `install-windows.ps1`.
@@ -143,4 +144,4 @@ A `fountaintrade/index.html` egyoldalas bemutató oldal (képernyőkép: `screen
 - Döntések: minimum PHP 8.5 (a Laravel 13 támogatja), Laravel, közös adatbázis `tenant_id`-vel, offline kassza az első felhős verzióban (12 órás korlát a legutóbbi szinkrontól), böngészős nyomtatás, Inertia és Vue 3 a vezérlőpulton és külön Vue PWA a kasszán, WebP alapértelmezetten és Pepitához JPG.
 - Árak előzetesen: Alap 3990 Ft/hó, Marketplace 5500 Ft/hó, nettó, tárhelykerettel. ÁFA későbbre halasztva.
 - Kód nem változott, csak dokumentáció (`AGENTS.md`, `CLAUDE.md`, `docs/ARCHITEKTURA.md`).
-- Következő: 0. szakasz (a helyi gép PHP-jának frissítése 8.5-re, a tesztek lefuttatása 8.5 alatt és az elavulási figyelmeztetések javítása), majd az 1. szakasz (Composer, a `Database.php` modulokra bontása, tesztek).
+- Következő: 0. szakasz (a helyi gép PHP-jának frissítése 8.5-re, a tesztek lefuttatása 8.5 alatt és az elavulási figyelmeztetések javítása), majd az 1. szakasz (Docker, Composer, a `Database.php` modulokra bontása, tesztek).

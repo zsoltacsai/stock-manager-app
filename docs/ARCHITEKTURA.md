@@ -37,7 +37,7 @@ Egyetlen alkalmazás és egyetlen üzemeltetett környezet, belül szigorúan el
 - **Események**: a modulok egymást eseményekkel értesítik (`ProductUpdated`, `StockChanged`, `SaleCompleted`, `OrderReceived`). A Channels modul például a `StockChanged` eseményre iratkozik fel, a Sales nem tud a Channels-ről.
 - **Modul-leíró** (`module.json`): név, verzió, függőségek, jogosultságok, melyik csomagban érhető el.
 - **Táblák előtaggal** (`catalog_products`, `inventory_stock`), így a modul adata egyértelműen elkülönül.
-- **Migrációk modulonként és időbélyeggel**. A jelenlegi, egyetlen lineáris `SCHEMA_VERSION` lánc (`Database.php`, V4–V12) párhuzamos munkánál biztosan ütközik, ezt le kell cserélni.
+- **Migrációk modulonként és időbélyeggel**. A jelenlegi, egyetlen lineáris `SCHEMA_VERSION` lánc (`Database.php`, jelenleg a 38. verzió) párhuzamos munkánál biztosan ütközik, ezt le kell cserélni.
 - **A `Database.php` szétbontása**: ez ma a legnagyobb közös fájl, a modulokba kell szétosztani (repository osztályok).
 - **Feature flag**: új funkció kapcsolóval kerül be, így a kiadás és a bekapcsolás szétválik.
 - **Szerződéses tesztek** a modulhatárokon: ha egy modul változik, a Contract tesztek jelzik a törést.
@@ -70,6 +70,7 @@ Egyetlen alkalmazás és egyetlen üzemeltetett környezet, belül szigorúan el
 | Adatbázis | MariaDB/MySQL éles, SQLite fejlesztéshez | a két séma ma is együtt él |
 | Sor és ütemező | Redis és worker | marketplace-szinkron, nagy exportok, ismétlődő feladatok |
 | Képek | S3-kompatibilis objektumtár, származtatott méretek és formátumok | tárhelykeret bérlőnként, lásd "Képkezelés" |
+| Környezet | Docker (PHP 8.5 image), fejlesztésben és üzemben is | minden fejlesztő és a Codex is ugyanazt a konténert használja; a gazdagépen nem kell PHP |
 | Hosting | EU régió, fix kimenő IP, pillanatkép (snapshot) funkció | az eMAG IP-címet kér, a snapshot nem helyettesíti az adatbázis-mentést |
 | Védelem | HTTPS, WAF (pl. Cloudflare), hibafigyelés, rendelkezésre állás figyelése | |
 | Mentés | napi adatbázis-mentés és külső másolat, visszaállítási próba | |

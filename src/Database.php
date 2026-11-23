@@ -54,7 +54,7 @@ class Database
         }
 
         $sqlitePath = $this->dbConfig['sqlite']['path'];
-        $pdo = new PDO('sqlite:' . $sqlitePath);
+        $pdo = PDO::connect('sqlite:' . $sqlitePath);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $pdo->exec('PRAGMA foreign_keys = ON;');
         $pdo->exec('PRAGMA journal_mode = WAL;');
@@ -3273,9 +3273,17 @@ class Database
         if ($this->driver === 'mysql' || $this->catalogFunctionsPdoId === spl_object_id($this->pdo)) {
             return;
         }
-        $flags = defined('PDO::SQLITE_DETERMINISTIC') ? PDO::SQLITE_DETERMINISTIC : 0;
-        $this->pdo->sqliteCreateFunction('ft_lower', static fn ($s) => $s === null ? null : mb_strtolower((string) $s, 'UTF-8'), 1, $flags);
-        $this->pdo->sqliteCreateFunction('ft_hu_key', static fn ($s) => self::huSortKey(mb_strtolower((string) $s, 'UTF-8')), 1, $flags);
+        $functions = [
+            'ft_lower' => static fn ($s) => $s === null ? null : mb_strtolower((string) $s, 'UTF-8'),
+            'ft_hu_key' => static fn ($s) => self::huSortKey(mb_strtolower((string) $s, 'UTF-8')),
+        ];
+        foreach ($functions as $name => $callback) {
+            if ($this->pdo instanceof \Pdo\Sqlite) {
+                $this->pdo->createFunction($name, $callback, 1, \Pdo\Sqlite::DETERMINISTIC);
+            } else {
+                $this->pdo->sqliteCreateFunction($name, $callback, 1, PDO::SQLITE_DETERMINISTIC);
+            }
+        }
         $this->catalogFunctionsPdoId = spl_object_id($this->pdo);
     }
 

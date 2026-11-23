@@ -185,7 +185,6 @@ final class ConcurrentReturnIntegrityTest extends TestCase
         $db = (new ReflectionClass(Database::class))->newInstanceWithoutConstructor();
         foreach (['driver' => 'mysql', 'pdo' => $pdo, 'dbConfig' => ['driver' => 'mysql']] as $k => $v) {
             $rp = new ReflectionProperty(Database::class, $k);
-            $rp->setAccessible(true);
             $rp->setValue($db, $v);
         }
         $pdo->results['/FROM sale_items WHERE sale_id = \? ORDER BY id FOR UPDATE/'] = [['id' => 7, 'qty' => 5, 'returned_qty' => 4]];

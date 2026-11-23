@@ -116,7 +116,6 @@ final class CashSessionSaleRaceConcurrencyTest extends TestCase
             // azonosítója — "villogás" a lezárás előtti/utáni állapot közt
             // pontosan a régi hiba tünete lett volna.
             $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-            $pdoProp->setAccessible(true);
             $checkDb = new Database(['driver' => 'sqlite', 'sqlite' => ['path' => $dbPath]], $projectRoot);
             $pdo = $pdoProp->getValue($checkDb);
             $stmt = $pdo->prepare("SELECT id, cash_session_id FROM sales WHERE payment_method = ? ORDER BY id ASC");

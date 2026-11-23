@@ -94,7 +94,6 @@ final class SecurityRemediationClientServerHttpTest extends TestCase
     private static function pdo(): PDO
     {
         $prop = new ReflectionProperty(Database::class, 'pdo');
-        $prop->setAccessible(true);
         return $prop->getValue(self::db());
     }
 

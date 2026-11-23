@@ -170,7 +170,6 @@ PHP);
         // gyűjtés (AnomalyTools/SalesTools/InventoryTools) áll —
         // providertől függetlenül, közvetlenül bizonyítva.
         $ref = new ReflectionMethod(AiDailyIntelligence::class, 'gatherContext');
-        $ref->setAccessible(true);
         $intelligence = new AiDailyIntelligence(AiProviderFactory::create(array_merge($this->baseSettings(), ['ai_provider' => 'local'])), self::$db, []);
 
         $contextA = $ref->invoke($intelligence, '2026-05-01');

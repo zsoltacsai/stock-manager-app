@@ -121,7 +121,6 @@ final class CashCloseConsistencyTest extends TestCase
         $db = (new ReflectionClass(Database::class))->newInstanceWithoutConstructor();
         foreach (['driver' => 'mysql', 'pdo' => $pdo, 'dbConfig' => ['driver' => 'mysql']] as $k => $v) {
             $rp = new ReflectionProperty(Database::class, $k);
-            $rp->setAccessible(true);
             $rp->setValue($db, $v);
         }
         $pdo->results['/^SELECT \* FROM cash_sessions WHERE id = \?$/'] = [['id' => 5, 'status' => 'open', 'opening_amount' => 100]];

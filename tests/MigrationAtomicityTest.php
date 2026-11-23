@@ -86,7 +86,6 @@ final class MigrationAtomicityTest extends TestCase
         // frissítését KIHAGYJUK (ez szimulálja a "folyamat összeomlott
         // közvetlenül a setSchemaVersion() ELŐTT" esetet).
         $ref = new ReflectionMethod(Database::class, 'migrateV20IncomingInvoices');
-        $ref->setAccessible(true);
         $ref->invoke($db);
 
         $this->assertSame('19', (string) $pdo->query('SELECT version FROM schema_version')->fetchColumn(), 'A verziószám még nem frissült — ez a szimulált "megszakadás" pontja.');
@@ -164,7 +163,6 @@ final class MigrationAtomicityTest extends TestCase
         $pdo->exec('CREATE TABLE incoming_invoice_sync (bogus_column INTEGER)');
 
         $ref = new ReflectionMethod(Database::class, 'migrateV20IncomingInvoices');
-        $ref->setAccessible(true);
 
         $threw = false;
         try {

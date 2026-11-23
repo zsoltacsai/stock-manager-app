@@ -17,7 +17,6 @@ final class AiModelRoutingTest extends TestCase
     private function usePrivate(AiProviderInterface $provider, string $property)
     {
         $ref = new ReflectionProperty($provider, $property);
-        $ref->setAccessible(true);
         return $ref->getValue($provider);
     }
 
@@ -64,7 +63,6 @@ final class AiModelRoutingTest extends TestCase
         $copilot = new AiCopilot($provider, $db, $settings, 5);
 
         $ref = new ReflectionMethod($copilot, 'configuredModel');
-        $ref->setAccessible(true);
         $this->assertSame('qwen3:30b', $ref->invoke($copilot));
     }
 

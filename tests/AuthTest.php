@@ -25,7 +25,6 @@ final class AuthTest extends TestCase
     private function invokeIsRequestHttps(): bool
     {
         $method = new ReflectionMethod(Auth::class, 'isRequestHttps');
-        $method->setAccessible(true);
         return $method->invoke(null);
     }
 

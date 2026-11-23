@@ -27,7 +27,6 @@ final class LocationStockUpsertTest extends TestCase
     private function adjust(Database $db, int $productId, int $locationId, int $delta): void
     {
         $method = new ReflectionMethod(Database::class, 'adjustLocationStock');
-        $method->setAccessible(true);
         $method->invoke($db, $productId, $locationId, $delta);
     }
 

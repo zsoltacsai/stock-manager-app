@@ -241,7 +241,6 @@ final class WebOrderCancellationTest extends TestCase
         $p = $this->product($db, 5);
         $draftId = $this->webOrder($db, 93001, $p, 2);
         $prop = new ReflectionProperty(Database::class, 'dbConfig');
-        $prop->setAccessible(true);
         $path = $prop->getValue($db)['sqlite']['path'];
 
         $script = sys_get_temp_dir() . '/sm_pd_race_' . bin2hex(random_bytes(4)) . '.php';

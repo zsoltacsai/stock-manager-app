@@ -349,7 +349,6 @@ final class StockTakeCountBaselineTest extends TestCase
         $db->updateStockTakeCount($takeId, $productId, 8);
 
         $pathProp = new ReflectionProperty(Database::class, 'dbConfig');
-        $pathProp->setAccessible(true);
         $path = $pathProp->getValue($db)['sqlite']['path'];
         unset($db);
 
@@ -376,7 +375,6 @@ final class StockTakeCountBaselineTest extends TestCase
     {
         $db = tests_new_database();
         $method = new ReflectionMethod(Database::class, 'migrateV33StockTakeCountBaseline');
-        $method->setAccessible(true);
         $method->invoke($db);
         $method->invoke($db);
 

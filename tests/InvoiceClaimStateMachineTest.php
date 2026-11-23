@@ -140,7 +140,6 @@ PHP);
     private function dbPath(Database $db): string
     {
         $prop = new ReflectionProperty(Database::class, 'dbConfig');
-        $prop->setAccessible(true);
         return $prop->getValue($db)['sqlite']['path'];
     }
 

@@ -17,7 +17,6 @@ final class ClientProxyTest extends TestCase
     private function invokePrivate(object $obj, string $method, array $args = [])
     {
         $ref = new ReflectionMethod($obj, $method);
-        $ref->setAccessible(true);
         return $ref->invokeArgs($obj, $args);
     }
 

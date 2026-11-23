@@ -272,7 +272,6 @@ final class ClientHttpAuthTest extends TestCase
     private static function rawPdo(Database $db): PDO
     {
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         return $pdoProp->getValue($db);
     }
 

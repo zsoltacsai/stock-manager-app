@@ -24,7 +24,6 @@ final class CashMovementSessionRaceTest extends TestCase
     private function dbPath(Database $db): string
     {
         $prop = new ReflectionProperty(Database::class, 'dbConfig');
-        $prop->setAccessible(true);
         return $prop->getValue($db)['sqlite']['path'];
     }
 
@@ -64,7 +63,6 @@ catch (Throwable $e) { echo json_encode(["ok" => false, "class" => get_class($e)
         $db = (new ReflectionClass(Database::class))->newInstanceWithoutConstructor();
         foreach (['pdo' => $pdo, 'driver' => 'sqlite', 'dbConfig' => []] as $k => $v) {
             $p = new ReflectionProperty(Database::class, $k);
-            $p->setAccessible(true);
             $p->setValue($db, $v);
         }
         return $db;

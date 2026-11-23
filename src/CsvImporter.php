@@ -59,7 +59,7 @@ class CsvImporter
         $fh = fopen($csvPath, 'wb');
         fwrite($fh, "\xEF\xBB\xBF");
         foreach ($rows as $row) {
-            fputcsv($fh, $row, ',');
+            fputcsv($fh, $row, ',', '"', '\\');
         }
         fclose($fh);
 
@@ -126,12 +126,12 @@ class CsvImporter
         // a profil `skip_lines` beállítása jelzi előre, hány sort kell
         // figyelmen kívül hagyni, mielőtt a tényleges fejléc-sor jönne.
         for ($i = 0; $i < $skipLines; $i++) {
-            if (fgetcsv($stream, 0, $delimiter) === false) {
+            if (fgetcsv($stream, 0, $delimiter, '"', '\\') === false) {
                 break;
             }
         }
 
-        $header = fgetcsv($stream, 0, $delimiter);
+        $header = fgetcsv($stream, 0, $delimiter, '"', '\\');
         if (!$header) {
             fclose($stream);
             return ['header' => [], 'rows' => [], 'matched_fields' => [], 'unmatched_fields' => array_keys($fieldMap)];
@@ -152,7 +152,7 @@ class CsvImporter
         }
 
         $rows = [];
-        while (($cols = fgetcsv($stream, 0, $delimiter)) !== false) {
+        while (($cols = fgetcsv($stream, 0, $delimiter, '"', '\\')) !== false) {
             if (count($cols) === 1 && trim((string) $cols[0]) === '') {
                 continue;
             }

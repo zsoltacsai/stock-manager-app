@@ -20,13 +20,13 @@ header('Content-Disposition: attachment; filename="kimeno-szamlak.csv"');
 echo "\xEF\xBB\xBF";
 
 $out = fopen('php://output', 'w');
-fputcsv($out, ['Azonosító', 'Dátum', 'Számlaszám', 'Szolgáltató', 'Vevő', 'Nettó', 'ÁFA', 'Bruttó', 'Állapot', 'NAV tranzakcióazonosító'], ';');
+fputcsv($out, ['Azonosító', 'Dátum', 'Számlaszám', 'Szolgáltató', 'Vevő', 'Nettó', 'ÁFA', 'Bruttó', 'Állapot', 'NAV tranzakcióazonosító'], ';', '"', '\\');
 foreach ($invoices as $i) {
     fputcsv($out, [
         $i['id'], $i['created_at'], csv_safe($i['invoice_number'] ?? ''),
         $i['provider'] === 'nav' ? 'NAV' : 'Számlázz.hu', csv_safe($i['sale_buyer_name'] ?? ''),
         $i['net_total'], $i['vat_total'], $i['gross_total'], $i['status'],
         csv_safe($i['provider_ref'] ?? ''),
-    ], ';');
+    ], ';', '"', '\\');
 }
 fclose($out);

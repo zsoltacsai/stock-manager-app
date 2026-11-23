@@ -12,7 +12,7 @@ $index = [];
 $path = __DIR__ . '/../../data/irsz.csv';
 if (is_file($path)) {
     $handle = fopen($path, 'r');
-    while (($row = fgetcsv($handle)) !== false) {
+    while (($row = fgetcsv($handle, null, ',', '"', '\\')) !== false) {
         if (isset($row[0], $row[1])) {
             $index[$row[0]] = $row[1];
         }

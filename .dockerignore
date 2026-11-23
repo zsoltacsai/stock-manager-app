@@ -1,0 +1,6 @@
+.git
+.claude
+.phpunit.cache
+data/*.sqlite*
+data/backups
+invoices/*

@@ -57,8 +57,8 @@ class Database
         $pdo = PDO::connect('sqlite:' . $sqlitePath);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $pdo->exec('PRAGMA foreign_keys = ON;');
-        $pdo->exec('PRAGMA journal_mode = WAL;');
         $pdo->exec('PRAGMA busy_timeout = 5000;');
+        $pdo->exec('PRAGMA journal_mode = WAL;');
         $pdo->exec('PRAGMA synchronous = NORMAL;');
         return $pdo;
     }

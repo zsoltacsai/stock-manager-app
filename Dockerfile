@@ -2,7 +2,7 @@ FROM php:8.5-cli
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        curl git unzip libfreetype-dev libjpeg62-turbo-dev libpng-dev libwebp-dev libzip-dev \
+        curl git unzip nodejs libfreetype-dev libjpeg62-turbo-dev libpng-dev libwebp-dev libzip-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j"$(nproc)" gd zip pdo_mysql pcntl \
     && rm -rf /var/lib/apt/lists/*

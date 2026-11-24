@@ -223,7 +223,6 @@ PHP);
         curl_setopt($ch, CURLOPT_HTTPHEADER, $hdrLines);
         $raw = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $json = json_decode((string) $raw, true);
         return ['status' => $status, 'json' => is_array($json) ? $json : null, 'body' => $raw];
     }

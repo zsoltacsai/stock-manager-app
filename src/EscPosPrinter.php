@@ -206,7 +206,6 @@ class EscPosPrinter
         $srcWidth = imagesx($src);
         $srcHeight = imagesy($src);
         if ($srcWidth < 1 || $srcHeight < 1) {
-            imagedestroy($src);
             return '';
         }
 
@@ -219,7 +218,6 @@ class EscPosPrinter
         $white = imagecolorallocate($resized, 255, 255, 255);
         imagefill($resized, 0, 0, $white);
         imagecopyresampled($resized, $src, 0, 0, 0, 0, $targetWidth, $targetHeight, $srcWidth, $srcHeight);
-        imagedestroy($src);
 
         $bytesPerRow = (int) ceil($targetWidth / 8);
         $data = '';
@@ -240,7 +238,6 @@ class EscPosPrinter
                 $data .= chr(bindec(substr($rowBits, $i, 8)));
             }
         }
-        imagedestroy($resized);
 
         $xL = $bytesPerRow & 0xFF;
         $xH = ($bytesPerRow >> 8) & 0xFF;

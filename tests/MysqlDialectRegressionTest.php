@@ -23,7 +23,6 @@ final class MysqlDialectRegressionTest extends TestCase
         $db = (new ReflectionClass(Database::class))->newInstanceWithoutConstructor();
         foreach (['driver' => 'mysql', 'pdo' => $pdo, 'dbConfig' => ['driver' => 'mysql']] as $name => $value) {
             $prop = new ReflectionProperty(Database::class, $name);
-            $prop->setAccessible(true);
             $prop->setValue($db, $value);
         }
         return $db;
@@ -32,7 +31,6 @@ final class MysqlDialectRegressionTest extends TestCase
     private function invokePrivate(Database $db, string $method, array $args = []): mixed
     {
         $ref = new ReflectionMethod(Database::class, $method);
-        $ref->setAccessible(true);
         return $ref->invokeArgs($db, $args);
     }
 
@@ -221,7 +219,6 @@ final class MysqlDialectRegressionTest extends TestCase
     {
         $db = tests_new_database();
         $pathProp = new ReflectionProperty(Database::class, 'dbConfig');
-        $pathProp->setAccessible(true);
         $path = $pathProp->getValue($db)['sqlite']['path'];
         unset($db);
 

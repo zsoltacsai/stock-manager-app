@@ -67,7 +67,6 @@ class DropboxProvider implements CloudBackupProvider
         $response = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $err = curl_error($ch);
-        curl_close($ch);
         fclose($fh);
 
         if ($response === false) {
@@ -93,7 +92,6 @@ class DropboxProvider implements CloudBackupProvider
         ]);
         $response = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         if ($response === false || $status >= 400) {
             return [];
@@ -122,6 +120,5 @@ class DropboxProvider implements CloudBackupProvider
             CURLOPT_TIMEOUT    => 30,
         ]);
         curl_exec($ch);
-        curl_close($ch);
     }
 }

@@ -17,11 +17,11 @@ header('Content-Disposition: attachment; filename="beszerzesek.csv"');
 echo "\xEF\xBB\xBF";
 
 $out = fopen('php://output', 'w');
-fputcsv($out, ['Azonosító', 'Dátum', 'Beszállító', 'Nettó összeg', 'Bruttó összeg', 'Fizetési mód', 'Fizetve'], ';');
+fputcsv($out, ['Azonosító', 'Dátum', 'Beszállító', 'Nettó összeg', 'Bruttó összeg', 'Fizetési mód', 'Fizetve'], ';', '"', '\\');
 foreach ($purchases as $p) {
     fputcsv($out, [
         $p['id'], $p['created_at'], csv_safe($p['supplier_name'] ?? ''),
         $p['total_net'], $p['total_gross'], csv_safe($p['payment_method']), $p['paid'] ? 'Igen' : 'Nem',
-    ], ';');
+    ], ';', '"', '\\');
 }
 fclose($out);

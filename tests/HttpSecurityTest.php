@@ -198,7 +198,6 @@ final class HttpSecurityTest extends TestCase
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $headerSize = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
-        curl_close($ch);
 
         $rawHeaders = substr($raw, 0, $headerSize);
         $body = substr($raw, $headerSize);
@@ -262,7 +261,6 @@ final class HttpSecurityTest extends TestCase
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $headerSize = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
-        curl_close($ch);
 
         $rawHeaders = substr($raw, 0, $headerSize);
         $body = substr($raw, $headerSize);
@@ -329,7 +327,6 @@ final class HttpSecurityTest extends TestCase
         ]);
         $body = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         $this->assertSame(200, $status, 'Hibás bemenetre a telepítő az űrlapot jeleníti újra, nem irányít át.');
         $this->assertStringContainsString('csak betűket, számokat és aláhúzást', $body);
@@ -348,7 +345,6 @@ final class HttpSecurityTest extends TestCase
         ]);
         $raw = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         $this->assertSame(302, $status);
         $this->assertStringContainsString('Location: index.php', $raw);

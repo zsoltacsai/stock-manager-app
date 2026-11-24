@@ -18,18 +18,18 @@ header('Content-Disposition: attachment; filename="forgalmi-riport.csv"');
 echo "\xEF\xBB\xBF";
 
 $out = fopen('php://output', 'w');
-fputcsv($out, ['Dátum', 'Bruttó forgalom', 'Nettó forgalom', 'Eladások száma'], ';');
+fputcsv($out, ['Dátum', 'Bruttó forgalom', 'Nettó forgalom', 'Eladások száma'], ';', '"', '\\');
 foreach ($report['by_day'] as $row) {
-    fputcsv($out, [$row['date'], $row['gross'], $row['net'], $row['count']], ';');
+    fputcsv($out, [$row['date'], $row['gross'], $row['net'], $row['count']], ';', '"', '\\');
 }
-fputcsv($out, [], ';');
-fputcsv($out, ['Fizetési mód', 'Összeg', 'Darabszám', 'Százalék'], ';');
+fputcsv($out, [], ';', '"', '\\');
+fputcsv($out, ['Fizetési mód', 'Összeg', 'Darabszám', 'Százalék'], ';', '"', '\\');
 foreach ($report['by_payment_method'] as $method => $row) {
-    fputcsv($out, [csv_safe($method), $row['total'], $row['count'], $row['percent']], ';');
+    fputcsv($out, [csv_safe($method), $row['total'], $row['count'], $row['percent']], ';', '"', '\\');
 }
-fputcsv($out, [], ';');
-fputcsv($out, ['Összesen bruttó', $report['total_gross']], ';');
-fputcsv($out, ['Összesen nettó', $report['total_net']], ';');
-fputcsv($out, ['Összesen ÁFA', $report['total_vat']], ';');
-fputcsv($out, ['Visszáru összesen', $report['total_returns']], ';');
+fputcsv($out, [], ';', '"', '\\');
+fputcsv($out, ['Összesen bruttó', $report['total_gross']], ';', '"', '\\');
+fputcsv($out, ['Összesen nettó', $report['total_net']], ';', '"', '\\');
+fputcsv($out, ['Összesen ÁFA', $report['total_vat']], ';', '"', '\\');
+fputcsv($out, ['Visszáru összesen', $report['total_returns']], ';', '"', '\\');
 fclose($out);

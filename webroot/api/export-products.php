@@ -55,8 +55,8 @@ header('Content-Type: text/csv; charset=utf-8');
 header('Content-Disposition: attachment; filename="arucikkek.csv"');
 echo "\xEF\xBB\xBF";
 $out = fopen('php://output', 'w');
-fputcsv($out, $headers, ';');
+fputcsv($out, $headers, ';', '"', '\\');
 foreach ($safeRows as $row) {
-    fputcsv($out, $row, ';');
+    fputcsv($out, $row, ';', '"', '\\');
 }
 fclose($out);

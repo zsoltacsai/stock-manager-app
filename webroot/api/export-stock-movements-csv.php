@@ -31,11 +31,11 @@ header('Content-Disposition: attachment; filename="keszletmozgasok.csv"');
 echo "\xEF\xBB\xBF";
 
 $out = fopen('php://output', 'w');
-fputcsv($out, ['Dátum', 'Termék', 'Típus', 'Mennyiség változás', 'Hivatkozás'], ';');
+fputcsv($out, ['Dátum', 'Termék', 'Típus', 'Mennyiség változás', 'Hivatkozás'], ';', '"', '\\');
 foreach ($result['movements'] as $m) {
     fputcsv($out, [
         $m['date'], csv_safe($m['product_name'] ?? ''), $typeLabels[$m['type']] ?? $m['type'],
         $m['qty_change'], $m['source_type'] . '#' . $m['source_ref'],
-    ], ';');
+    ], ';', '"', '\\');
 }
 fclose($out);

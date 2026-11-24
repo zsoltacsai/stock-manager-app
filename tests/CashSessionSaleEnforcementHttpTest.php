@@ -129,7 +129,6 @@ final class CashSessionSaleEnforcementHttpTest extends TestCase
             self::fail('curl hiba: ' . curl_error($ch));
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $json = json_decode((string) $raw, true);
         return ['status' => $status, 'body' => $raw, 'json' => is_array($json) ? $json : null];
     }

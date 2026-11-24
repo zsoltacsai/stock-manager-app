@@ -203,7 +203,6 @@ final class ClientProxyVersionGateHttpTest extends TestCase
         curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10]);
         $body = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $json = json_decode((string) $body, true);
         return ['status' => $status, 'json' => is_array($json) ? $json : null, 'body' => $body];
     }
@@ -272,7 +271,6 @@ final class ClientProxyVersionGateHttpTest extends TestCase
             curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10]);
             $body = curl_exec($ch);
             $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-            curl_close($ch);
             $json = json_decode((string) $body, true);
 
             $this->assertSame(503, $status);

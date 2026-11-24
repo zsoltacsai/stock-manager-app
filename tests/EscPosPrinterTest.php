@@ -227,7 +227,6 @@ final class EscPosPrinterTest extends TestCase
     {
         $longPayload = str_repeat('A', 8000); // meghaladja a 7089 bájtos specifikációs korlátot
         $ref = new ReflectionMethod(EscPosPrinter::class, 'buildQrCode');
-        $ref->setAccessible(true);
         $printer = new EscPosPrinter('127.0.0.1', 1, 42, 'cp852');
         $built = $ref->invoke($printer, $longPayload);
         // 5 parancs fejléc-overhead-je (fn165=9 + fn167=8 + fn169=8 +

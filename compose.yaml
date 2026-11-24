@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/app
+
+  test:
+    build: .
+    profiles: ["test"]
+    volumes:
+      - .:/app
+    command: ["phpunit"]

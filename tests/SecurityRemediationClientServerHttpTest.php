@@ -94,7 +94,6 @@ final class SecurityRemediationClientServerHttpTest extends TestCase
     private static function pdo(): PDO
     {
         $prop = new ReflectionProperty(Database::class, 'pdo');
-        $prop->setAccessible(true);
         return $prop->getValue(self::db());
     }
 
@@ -189,7 +188,6 @@ final class SecurityRemediationClientServerHttpTest extends TestCase
         $raw = (string) curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $headerSize = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
-        curl_close($ch);
         $respHeaders = [];
         foreach (explode("\r\n", substr($raw, 0, $headerSize)) as $line) {
             if (str_contains($line, ':')) {

@@ -33,7 +33,6 @@ final class VatAllocationInvoiceTest extends TestCase
             'default_buyer' => self::BUYER, 'pdf_dir' => sys_get_temp_dir(),
         ]);
         $m = new ReflectionMethod(SzamlazzClient::class, 'buildInvoiceXml');
-        $m->setAccessible(true);
         return $m->invoke($client, self::BUYER, $items, 'n5-test');
     }
 

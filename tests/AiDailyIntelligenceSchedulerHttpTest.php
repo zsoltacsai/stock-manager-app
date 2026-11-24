@@ -246,7 +246,6 @@ PHP);
             self::fail('curl hiba: ' . curl_error($ch));
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $json = json_decode((string) $body, true);
         return ['status' => $status, 'body' => $body, 'json' => is_array($json) ? $json : null];
     }

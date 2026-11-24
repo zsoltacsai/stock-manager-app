@@ -116,7 +116,6 @@ final class ActionExecutorTest extends TestCase
         $row = $service->createFromFinding($this->sampleFinding($productId), 'daily_intelligence', null, null, null);
         $service->approve((int) $row['id'], null);
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->prepare("UPDATE ai_action_proposals SET status = 'expired' WHERE id = ?")->execute([$row['id']]);
         $executor = new ActionExecutor($db, []);
@@ -135,7 +134,6 @@ final class ActionExecutorTest extends TestCase
         $row = $service->createFromFinding($this->sampleFinding($productId), 'daily_intelligence', null, null, null);
         $service->approve((int) $row['id'], null);
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->prepare("UPDATE ai_action_proposals SET status = 'stale' WHERE id = ?")->execute([$row['id']]);
         $executor = new ActionExecutor($db, []);
@@ -191,7 +189,6 @@ final class ActionExecutorTest extends TestCase
         $productId = $this->seedProduct($db);
         $proposal = $this->seedApprovedProposal($db, $productId);
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->prepare('UPDATE products SET is_deleted = 1 WHERE id = ?')->execute([$productId]);
         $executor = new ActionExecutor($db, []);
@@ -239,7 +236,6 @@ final class ActionExecutorTest extends TestCase
         // ez nem eredményez stale-t, de a kiszámított mennyiségnek
         // tükröznie kell az ÚJ küszöböt.
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->prepare('UPDATE products SET low_stock_threshold = 40 WHERE id = ?')->execute([$productId]);
 
@@ -313,7 +309,6 @@ final class ActionExecutorTest extends TestCase
         // Database-hívással szimuláljuk: a purchase_order_drafts táblát
         // ideiglenesen eldobjuk, hogy az INSERT kivételt dobjon.
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->exec('DROP TABLE purchase_order_drafts');
 
@@ -362,7 +357,6 @@ final class ActionExecutorTest extends TestCase
         $productId = $this->seedProduct($db, 3, 10);
         $proposal = $this->seedApprovedProposal($db, $productId);
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->exec('DROP TABLE purchase_order_drafts');
 
@@ -395,7 +389,6 @@ final class ActionExecutorTest extends TestCase
         $this->assertSame($first['result']['reference_id'], $second['result']['reference_id']);
 
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $count = (int) $pdo->query('SELECT COUNT(*) FROM purchase_order_drafts WHERE proposal_id = ' . (int) $proposal['id'])->fetchColumn();
         $this->assertSame(1, $count);
@@ -411,7 +404,6 @@ final class ActionExecutorTest extends TestCase
         $productId = $this->seedProduct($db, 3, 10);
         $proposal = $this->seedApprovedProposal($db, $productId);
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->exec('ALTER TABLE purchase_order_drafts RENAME TO purchase_order_drafts_tmp');
 
@@ -449,7 +441,6 @@ final class ActionExecutorTest extends TestCase
         // próbálhatja VAKON újra, amíg a staleAfterMinutes ablak le nem
         // telt.
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->prepare("UPDATE ai_action_proposals SET status = 'executing', execution_started_at = datetime('now') WHERE id = ?")->execute([$proposal['id']]);
 
@@ -467,7 +458,6 @@ final class ActionExecutorTest extends TestCase
         $productId = $this->seedProduct($db, 3, 10);
         $proposal = $this->seedApprovedProposal($db, $productId);
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         // Egy RÉGI, "elakadt" executing sor — a staleAfterMinutes ablakon TÚL.
         $pdo->prepare("UPDATE ai_action_proposals SET status = 'executing', execution_started_at = datetime('now', '-2 hours') WHERE id = ?")->execute([$proposal['id']]);

@@ -295,7 +295,7 @@ Describe 'install-windows-lib — Invoke-FountainTradeTopologyTool (tools/instal
     # kifejezés MÁR a blokk ÖSSZEGYŰJTÉSEKOR kiértékelődik, tehát egy
     # BeforeEach-be tett felderítés MINDIG $null-t látna (a BeforeEach még
     # nem futott le akkor), és minden tesztet hamisan kihagyna.
-    $candidates = @('C:\tools\php83\php.exe', (Get-Command php.exe -ErrorAction SilentlyContinue).Source)
+    $candidates = @('C:\tools\php85\php.exe', (Get-Command php.exe -ErrorAction SilentlyContinue).Source)
     $phpExe = $candidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
     $toolPath = Join-Path $PSScriptRoot '..\tools\installer-set-topology.php'
     $tempRoot = $null
@@ -419,7 +419,7 @@ Describe 'install-windows-lib — Test-ShouldSkipOllamaInstall (idempotencia / a
 }
 
 Describe 'install-windows-lib — Invoke-FountainTradeOllamaProvisionTool (tools/ollama-provision-cli.php valódi PHP-hívása, mock Ollama nélkül)' {
-    $candidates = @('C:\tools\php83\php.exe', (Get-Command php.exe -ErrorAction SilentlyContinue).Source)
+    $candidates = @('C:\tools\php85\php.exe', (Get-Command php.exe -ErrorAction SilentlyContinue).Source)
     $phpExe = $candidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
     $toolPath = Join-Path $PSScriptRoot '..\tools\ollama-provision-cli.php'
     $tempRoot = $null
@@ -675,7 +675,7 @@ Describe 'Biztonsági audit F-01 — Resolve-ServerAppPasswordAction (Szerver ap
 }
 
 Describe 'Biztonsági audit F-01 — Invoke-FountainTradeAppPasswordTool (valódi PHP, stdin, UTF-8)' {
-    $candidates = @('C:\tools\php83\php.exe', (Get-Command php.exe -ErrorAction SilentlyContinue).Source)
+    $candidates = @('C:\tools\php85\php.exe', (Get-Command php.exe -ErrorAction SilentlyContinue).Source)
     $phpExe = $candidates | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
     $tempRoot = $null
 

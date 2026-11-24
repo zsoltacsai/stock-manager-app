@@ -56,7 +56,7 @@
     C:\ProgramData\FountainTrade.
 
 .PARAMETER PhpDir
-    A PHP célkönyvtára, ha telepíteni kell. Alapértelmezett: C:\tools\php83.
+    A PHP célkönyvtára, ha telepíteni kell. Alapértelmezett: C:\tools\php85.
 
 .PARAMETER PhpPath
     Egy MÁR TELEPÍTETT php.exe teljes útvonala — ha meg van adva, a szkript
@@ -99,7 +99,7 @@
 [CmdletBinding()]
 param(
     [string]$InstallPath,
-    [string]$PhpDir = 'C:\tools\php83',
+    [string]$PhpDir = 'C:\tools\php85',
     [string]$PhpPath,
     [int]$Port = 8000,
     [string]$CronToken,
@@ -475,7 +475,7 @@ function Get-InstalledPhpExe {
 
 # Hivatalos, ellenőrzött PHP-forrás: windows.php.net saját, gépileg
 # olvasható releases.json-ja — VALÓDI, verziózott SHA-256-tal minden
-# buildhez (élőben ellenőrizve: 2026-09-21, PHP 8.3.33, "ts-vs16-x64").
+# buildhez.
 # NEM egy "legfrissebb" scrape-elt link — explicit, ellenőrizhető forrás,
 # ahogy a kör 5. pontja megköveteli. Winget csak MÁSODLAGOS, ha ez a
 # hivatalos forrás valamiért elérhetetlen.
@@ -485,11 +485,11 @@ function Install-PhpFromOfficialSource {
     Write-Host "PHP telepítése a hivatalos windows.php.net forrásból..." -ForegroundColor Yellow
     try {
         $releases = Invoke-RestMethod -Uri 'https://windows.php.net/downloads/releases/releases.json' -TimeoutSec 30
-        $v83 = $releases.'8.3'
-        $build = $v83.'ts-vs16-x64'
-        if (-not $build) { $build = $v83.'ts-vc16-x64' }
+        $v85 = $releases.'8.5'
+        $build = $v85.'ts-vs17-x64'
+        if (-not $build) { $build = $v85.'ts-vs16-x64' }
         if (-not $build -or -not $build.zip.path) {
-            throw 'A releases.json nem tartalmazza a várt PHP 8.3 Thread-Safe x64 buildet.'
+            throw 'A releases.json nem tartalmazza a várt PHP 8.5 Thread-Safe x64 buildet.'
         }
         $fileName = $build.zip.path
         $expectedSha256 = $build.zip.sha256
@@ -519,7 +519,7 @@ function Install-PhpFromOfficialSource {
         Expand-Archive -Path $tempZip -DestinationPath $TargetDir -Force
         Remove-Item $tempZip -Force -ErrorAction SilentlyContinue
 
-        Write-Ok "PHP $($v83.version) telepítve (SHA-256 ellenőrizve) ide: $TargetDir"
+        Write-Ok "PHP $($v85.version) telepítve (SHA-256 ellenőrizve) ide: $TargetDir"
         return (Join-Path $TargetDir 'php.exe')
     } catch {
         Write-Warn2 "A hivatalos windows.php.net forrásból történő telepítés sikertelen: $($_.Exception.Message)"
@@ -532,7 +532,7 @@ function Install-PhpViaWinget {
     if (-not (Get-Command winget -ErrorAction SilentlyContinue)) { return $null }
     Write-Host "PHP telepítése winget-tel (másodlagos módszer)..." -ForegroundColor Yellow
     try {
-        winget install --id PHP.PHP.8.3 -e --accept-package-agreements --accept-source-agreements | Out-Null
+        winget install --id PHP.PHP.8.5 -e --accept-package-agreements --accept-source-agreements | Out-Null
         $fromPath = Get-Command php.exe -ErrorAction SilentlyContinue
         if ($fromPath) { return $fromPath.Source }
         return $null
@@ -551,7 +551,7 @@ if (-not $phpExe -and -not $SkipPhpInstall) {
 }
 
 if (-not $phpExe -or -not (Test-Path $phpExe)) {
-    Exit-WithFailureSummary "Nem található és nem telepíthető automatikusan PHP." "Telepítsd kézzel a PHP 8.3 x64 Thread Safe csomagot innen: https://windows.php.net/download/ (csomagold ki ide: $PhpDir), majd futtasd újra a telepítőt."
+    Exit-WithFailureSummary "Nem található és nem telepíthető automatikusan PHP." "Telepítsd kézzel a PHP 8.5 x64 Thread Safe csomagot innen: https://windows.php.net/download/ (csomagold ki ide: $PhpDir), majd futtasd újra a telepítőt."
 }
 Write-Ok "PHP találva: $phpExe"
 
@@ -559,8 +559,8 @@ $phpVersionOutput = & $phpExe -v 2>&1 | Select-Object -First 1
 if ($phpVersionOutput -match 'PHP (\d+)\.(\d+)') {
     $major = [int]$Matches[1]
     $minor = [int]$Matches[2]
-    if ($major -lt 8 -or ($major -eq 8 -and $minor -lt 1)) {
-        Exit-WithFailureSummary "A PHP verzió (${major}.${minor}) túl régi — legalább PHP 8.1 szükséges." "Telepíts PHP 8.1+ verziót, vagy add meg a -PhpPath paraméterrel egy megfelelő php.exe-t."
+    if ($major -lt 8 -or ($major -eq 8 -and $minor -lt 5)) {
+        Exit-WithFailureSummary "A PHP verzió (${major}.${minor}) túl régi — legalább PHP 8.5 szükséges." "Telepíts PHP 8.5+ verziót, vagy add meg a -PhpPath paraméterrel egy megfelelő php.exe-t."
     }
     Write-Ok "PHP verzió: ${major}.${minor}"
 } else {

@@ -37,7 +37,6 @@ $allowed = [
 
 $finfo = finfo_open(FILEINFO_MIME_TYPE);
 $mime = finfo_file($finfo, $file['tmp_name']);
-finfo_close($finfo);
 
 if (!isset($allowed[$mime])) {
     send_json(['error' => 'Csak PNG, JPG vagy WEBP fájl tölthető fel.'], 400);

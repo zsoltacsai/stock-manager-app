@@ -130,7 +130,6 @@ final class ReturnCashSessionRaceConcurrencyTest extends TestCase
             // egyszer NULL jelenik meg, utána SOSE térhet vissza a session
             // azonosítója.
             $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-            $pdoProp->setAccessible(true);
             $checkDb = new Database(['driver' => 'sqlite', 'sqlite' => ['path' => $dbPath]], $projectRoot);
             $pdo = $pdoProp->getValue($checkDb);
             $stmt = $pdo->prepare("SELECT id, cash_session_id FROM returns WHERE reason = ? ORDER BY id ASC");

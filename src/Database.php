@@ -54,11 +54,11 @@ class Database
         }
 
         $sqlitePath = $this->dbConfig['sqlite']['path'];
-        $pdo = new PDO('sqlite:' . $sqlitePath);
+        $pdo = PDO::connect('sqlite:' . $sqlitePath);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         $pdo->exec('PRAGMA foreign_keys = ON;');
-        $pdo->exec('PRAGMA journal_mode = WAL;');
         $pdo->exec('PRAGMA busy_timeout = 5000;');
+        $pdo->exec('PRAGMA journal_mode = WAL;');
         $pdo->exec('PRAGMA synchronous = NORMAL;');
         return $pdo;
     }
@@ -133,14 +133,42 @@ class Database
         }
     }
 
-    private function ensureSchema(string $schemaPath): void
+    private function readSchemaVersion(): int
     {
         try {
-            $version = (int) $this->pdo->query('SELECT version FROM schema_version LIMIT 1')->fetchColumn();
+            return (int) $this->pdo->query('SELECT version FROM schema_version LIMIT 1')->fetchColumn();
         } catch (PDOException $e) {
-            $version = $this->hasTable('products') ? 1 : 0;
+            return $this->hasTable('products') ? 1 : 0;
+        }
+    }
+
+    private function ensureSchema(string $schemaPath): void
+    {
+        if ($this->readSchemaVersion() >= self::SCHEMA_VERSION) {
+            return;
         }
 
+        $lock = null;
+        if ($this->driver === 'sqlite') {
+            $lock = @fopen($this->dbConfig['sqlite']['path'] . '.migrate.lock', 'c');
+            if ($lock !== false) {
+                flock($lock, LOCK_EX);
+            }
+        }
+
+        try {
+            $this->runMigrations($schemaPath);
+        } finally {
+            if (is_resource($lock)) {
+                flock($lock, LOCK_UN);
+                fclose($lock);
+            }
+        }
+    }
+
+    private function runMigrations(string $schemaPath): void
+    {
+        $version = $this->readSchemaVersion();
         if ($version >= self::SCHEMA_VERSION) {
             return;
         }
@@ -3273,9 +3301,17 @@ class Database
         if ($this->driver === 'mysql' || $this->catalogFunctionsPdoId === spl_object_id($this->pdo)) {
             return;
         }
-        $flags = defined('PDO::SQLITE_DETERMINISTIC') ? PDO::SQLITE_DETERMINISTIC : 0;
-        $this->pdo->sqliteCreateFunction('ft_lower', static fn ($s) => $s === null ? null : mb_strtolower((string) $s, 'UTF-8'), 1, $flags);
-        $this->pdo->sqliteCreateFunction('ft_hu_key', static fn ($s) => self::huSortKey(mb_strtolower((string) $s, 'UTF-8')), 1, $flags);
+        $functions = [
+            'ft_lower' => static fn ($s) => $s === null ? null : mb_strtolower((string) $s, 'UTF-8'),
+            'ft_hu_key' => static fn ($s) => self::huSortKey(mb_strtolower((string) $s, 'UTF-8')),
+        ];
+        foreach ($functions as $name => $callback) {
+            if ($this->pdo instanceof \Pdo\Sqlite) {
+                $this->pdo->createFunction($name, $callback, 1, \Pdo\Sqlite::DETERMINISTIC);
+            } else {
+                $this->pdo->sqliteCreateFunction($name, $callback, 1, PDO::SQLITE_DETERMINISTIC);
+            }
+        }
         $this->catalogFunctionsPdoId = spl_object_id($this->pdo);
     }
 

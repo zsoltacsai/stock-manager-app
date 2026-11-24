@@ -136,7 +136,7 @@ telepítéshez, hibaelhárításhoz, vagy ha külön szeretnéd érteni/
 irányítani az egyes lépéseket, kövesd az alábbiakat.)
 
 - Windows 10/11
-- PHP 8.1 vagy újabb (ez az útmutató PHP 8.3-mal lett tesztelve)
+- PHP 8.5 vagy újabb
 - Az alábbi PHP-kiterjesztések bekapcsolva:
     pdo_sqlite, sqlite3    -> az adatbázishoz (alapértelmezett, SQLite)
     pdo_mysql              -> CSAK akkor kell, ha az 5. pontban MySQL-t
@@ -170,7 +170,7 @@ Ha a gépen még nincs PHP:
 
   a) Legegyszerűbb: winget-tel (ha elérhető és nem 404-el a csomag)
 
-       winget install --id PHP.PHP.8.3 -e
+       winget install --id PHP.PHP.8.5 -e
 
      Ha ez hibát dob (előfordul, hogy a winget-katalógus egy már nem
      létező verziószámra mutat), töltsd le kézzel a következő lépésben
@@ -179,10 +179,10 @@ Ha a gépen még nincs PHP:
   b) Kézzel, hivatalos forrásból (ez működött nálam biztosan):
 
      1. Nyisd meg: https://windows.php.net/download/
-     2. Töltsd le a "VS16 x64 Thread Safe" ZIP-et (pl.
-        php-8.3.xx-Win32-vs16-x64.zip — a Thread Safe (TS) verzió kell,
+     2. Töltsd le a "VS17 x64 Thread Safe" ZIP-et (pl.
+        php-8.5.xx-Win32-vs17-x64.zip — a Thread Safe (TS) verzió kell,
         ez a "php -S" beépített szerverhez szükséges)
-     3. Csomagold ki pl. ide: C:\tools\php83
+     3. Csomagold ki pl. ide: C:\tools\php85
      4. Másold át a mellékelt php.ini-development fájlt php.ini néven
         ugyanabba a mappába:
 
@@ -216,13 +216,13 @@ Ha a gépen még nincs PHP:
           opcache.revalidate_freq=1
           opcache.validate_timestamps=1
 
-     6. Add hozzá a mappát (pl. C:\tools\php83) a Windows PATH-hoz, VAGY
+     6. Add hozzá a mappát (pl. C:\tools\php85) a Windows PATH-hoz, VAGY
         egyszerűen mindig a teljes elérési úttal hivatkozz rá.
 
   Ellenőrzés parancssorból:
 
-    C:\tools\php83\php.exe -v
-    C:\tools\php83\php.exe -m
+    C:\tools\php85\php.exe -v
+    C:\tools\php85\php.exe -m
 
   Az utóbbi kilistázza a betöltött kiterjesztéseket — ellenőrizd, hogy
   mind a 8 fent felsorolt benne van-e, plusz a modullista alján, külön
@@ -305,7 +305,7 @@ hibát kapnál, jobb klikk a "data" és "invoices" mappákon → Tulajdonságok
 Nyiss egy parancssort (cmd vagy PowerShell) A PROJEKT GYÖKERÉBEN
 (abban a mappában, ahol a "webroot" mappa van), és futtasd:
 
-    C:\tools\php83\php.exe -S localhost:8000 -t webroot
+    C:\tools\php85\php.exe -S localhost:8000 -t webroot
 
 (Ha a PHP-t hozzáadtad a PATH-hoz, elég csak: php -S localhost:8000 -t webroot)
 
@@ -320,7 +320,7 @@ SORBAN szolgál ki — egy AI-futás, egy lassú számlázó-/webshop-hívás va
 egy cron-feladat alatt minden kassza vár. Éles használatra a telepítő
 (FountainTrade-Setup.bat) által is használt párhuzamos indítást ajánljuk:
 
-    C:\tools\php83\php.exe tools\http-dispatcher.php --listen=localhost:8000 --webroot=webroot
+    C:\tools\php85\php.exe tools\http-dispatcher.php --listen=localhost:8000 --webroot=webroot
 
 Ez 3 pénztári + 1 háttér "php -S" folyamatot indít a 8001-8004 portokon
 (csak a gépen belül elérhetők) — ezeknek szabadnak kell lenniük. Lásd
@@ -564,7 +564,7 @@ Elfelejtett alkalmazás-jelszó
   -> SZERVER szerepkörben ez NEM működik (ott a jelszó mindig kötelező).
      Helyette a Szerver gépen, rendszergazdai parancssorban, a
      telepítési mappából:
-         echo UjJelszo123 | C:\tools\php83\php.exe tools\installer-set-app-password.php --action=set --force
+         echo UjJelszo123 | C:\tools\php85\php.exe tools\installer-set-app-password.php --action=set --force
      (legalább 8 karakter; ékezetes jelszóhoz inkább a telepítőt futtasd
      újra a jelszó törlése után, mert a Windows parancssor kódlapja
      elronthatja az ékezeteket).

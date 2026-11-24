@@ -87,7 +87,6 @@ final class CashSessionTest extends TestCase
         $sessionId = $db->openCashSession($registerId, null, 10000.0);
 
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->prepare("INSERT INTO sales (total, payment_method, cash_session_id, created_at) VALUES (?, 'Készpénz', ?, datetime('now'))")
             ->execute([3000.0, $sessionId]);
@@ -114,7 +113,6 @@ final class CashSessionTest extends TestCase
         $sessionId = $db->openCashSession($registerId, null, 10000.0);
 
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
 
         $pdo->prepare("INSERT INTO sales (total, payment_method, cash_session_id, created_at) VALUES (?, 'Készpénz', ?, datetime('now'))")
@@ -191,7 +189,6 @@ final class CashSessionTest extends TestCase
     {
         $db = tests_new_database();
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
 
         foreach (['sales', 'returns'] as $table) {

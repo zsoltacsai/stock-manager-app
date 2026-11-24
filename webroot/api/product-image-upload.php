@@ -32,7 +32,6 @@ $allowed = [
 
 $finfo = finfo_open(FILEINFO_MIME_TYPE);
 $mime = finfo_file($finfo, $file['tmp_name']);
-finfo_close($finfo);
 
 if (!isset($allowed[$mime])) {
     send_json(['error' => 'Csak WEBP, JPG/JPEG vagy GIF kép tölthető fel.'], 400);
@@ -58,7 +57,6 @@ $transparent = imagecolorallocatealpha($target, 0, 0, 0, 127);
 imagefilledrectangle($target, 0, 0, $targetSize, $targetSize, $transparent);
 
 imagecopyresampled($target, $source, 0, 0, $cropX, $cropY, $targetSize, $targetSize, $side, $side);
-imagedestroy($source);
 
 $productsDir = __DIR__ . '/../assets/products';
 @mkdir($productsDir, 0775, true);
@@ -67,10 +65,8 @@ $filename = 'product_' . bin2hex(random_bytes(8)) . '.webp';
 $destination = $productsDir . '/' . $filename;
 
 if (!imagewebp($target, $destination, 85)) {
-    imagedestroy($target);
     send_json(['error' => 'A kép feldolgozása nem sikerült.'], 500);
 }
-imagedestroy($target);
 
 // A korábbi kép fájlját itt SZÁNDÉKOSAN nem töröljük — csak akkor
 // szabadna törölni, ha a termék mentése ténylegesen megtörtént és az új

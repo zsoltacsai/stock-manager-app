@@ -44,7 +44,6 @@ class GoogleDriveProvider implements CloudBackupProvider
         ]);
         $response = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         if ($response === false || $status >= 400) {
             throw new RuntimeException('Google Drive token megújítása sikertelen — ellenőrizd a client id/secret/refresh token beállításokat.');
@@ -121,7 +120,6 @@ class GoogleDriveProvider implements CloudBackupProvider
         ]);
         $response = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         fclose($fh);
 
         if ($response === false || $status >= 400) {
@@ -150,7 +148,6 @@ class GoogleDriveProvider implements CloudBackupProvider
         ]);
         $response = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         if ($response === false || $status >= 400) {
             return [];
@@ -172,6 +169,5 @@ class GoogleDriveProvider implements CloudBackupProvider
             CURLOPT_TIMEOUT        => 20,
         ]);
         curl_exec($ch);
-        curl_close($ch);
     }
 }

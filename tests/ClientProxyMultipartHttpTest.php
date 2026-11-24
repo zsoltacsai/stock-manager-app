@@ -112,7 +112,6 @@ final class ClientProxyMultipartHttpTest extends TestCase
         ]);
         $res = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         if ($status !== 200) {
             self::fail('A Kliens staff-login előkészítése sikertelen: ' . $res);
         }
@@ -206,7 +205,6 @@ final class ClientProxyMultipartHttpTest extends TestCase
         curl_setopt($ch, CURLOPT_HTTPHEADER, $hdrLines);
         $raw = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $json = json_decode((string) $raw, true);
         return ['status' => $status, 'json' => is_array($json) ? $json : null, 'body' => $raw];
     }
@@ -224,7 +222,6 @@ final class ClientProxyMultipartHttpTest extends TestCase
         } else {
             imagejpeg($img, $path, 90);
         }
-        imagedestroy($img);
         return $path;
     }
 
@@ -244,7 +241,6 @@ final class ClientProxyMultipartHttpTest extends TestCase
             self::fail('curl hiba: ' . curl_error($ch));
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $json = json_decode((string) $raw, true);
         return ['status' => $status, 'json' => is_array($json) ? $json : null, 'body' => $raw];
     }
@@ -273,7 +269,6 @@ final class ClientProxyMultipartHttpTest extends TestCase
             $decoded = @imagecreatefrompng($savedFiles[0]);
             $this->assertNotFalse($decoded, 'A Szerveren mentett képnek érvényes, dekódolható PNG-nek kell lennie.');
             if ($decoded !== false) {
-                imagedestroy($decoded);
             }
         } finally {
             @unlink($imgPath);
@@ -298,7 +293,6 @@ final class ClientProxyMultipartHttpTest extends TestCase
             $this->assertNotFalse($decoded, 'A Szerver a GIF-et érvényes WEBP-re dolgozza fel — ennek dekódolhatónak kell lennie.');
             if ($decoded !== false) {
                 $this->assertGreaterThan(0, imagesx($decoded));
-                imagedestroy($decoded);
             }
         } finally {
             @unlink($imgPath);

@@ -109,7 +109,6 @@ final class AiDailyIntelligenceTest extends TestCase
     public function testSeverityPrioritizationOrdersCriticalBeforeLowerSeverities(): void
     {
         $ref = new ReflectionMethod(AiDailyIntelligence::class, 'prioritizeFindings');
-        $ref->setAccessible(true);
         $db = tests_new_database();
         $intelligence = new AiDailyIntelligence(new FakeAiProvider([]), $db, []);
 
@@ -153,7 +152,6 @@ final class AiDailyIntelligenceTest extends TestCase
         $intelligence = new AiDailyIntelligence($provider, $db, ['ai_daily_intelligence_max_findings' => 999]);
 
         $ref = new ReflectionMethod(AiDailyIntelligence::class, 'gatherContext');
-        $ref->setAccessible(true);
         $context = $ref->invoke($intelligence, $this->today());
 
         // Üres boltban ez triviálisan 0, de a metódus maga sose adhatna
@@ -170,7 +168,6 @@ final class AiDailyIntelligenceTest extends TestCase
     public function testDuplicateFindingsAreSuppressedByTypeAndEntity(): void
     {
         $ref = new ReflectionMethod(AiDailyIntelligence::class, 'prioritizeFindings');
-        $ref->setAccessible(true);
         $db = tests_new_database();
         $intelligence = new AiDailyIntelligence(new FakeAiProvider([]), $db, []);
 
@@ -361,7 +358,6 @@ final class AiDailyIntelligenceTest extends TestCase
     public function testContextOrderingIsDeterministicAcrossRepeatedCalls(): void
     {
         $ref = new ReflectionMethod(AiDailyIntelligence::class, 'prioritizeFindings');
-        $ref->setAccessible(true);
         $db = tests_new_database();
         $intelligence = new AiDailyIntelligence(new FakeAiProvider([]), $db, []);
 

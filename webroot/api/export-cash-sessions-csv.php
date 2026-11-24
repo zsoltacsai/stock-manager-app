@@ -24,7 +24,7 @@ $out = fopen('php://output', 'w');
 fputcsv($out, [
     'Azonosító', 'Telephely', 'Pénztárgép', 'Kasszás', 'Állapot',
     'Nyitás', 'Zárás', 'Nyitó összeg', 'Számolt összeg', 'Várható összeg', 'Eltérés',
-], ';');
+], ';', '"', '\\');
 foreach ($sessions as $s) {
     fputcsv($out, [
         $s['id'],
@@ -38,6 +38,6 @@ foreach ($sessions as $s) {
         $s['closing_amount'] ?? '',
         $s['expected_amount'] ?? '',
         $s['variance'] ?? '',
-    ], ';');
+    ], ';', '"', '\\');
 }
 fclose($out);

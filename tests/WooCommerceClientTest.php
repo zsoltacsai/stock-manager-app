@@ -117,7 +117,6 @@ PHP);
     private function callExecuteRequest(string $path, int $timeout = 5)
     {
         $method = new ReflectionMethod(WooCommerceClient::class, 'executeRequest');
-        $method->setAccessible(true);
         return $method->invoke(null, self::$baseUrl . $path, 'GET', null, $timeout, 'ck_test', 'cs_test', []);
     }
 
@@ -167,7 +166,6 @@ PHP);
         $closedPort = self::findFreePort();
         try {
             $method = new ReflectionMethod(WooCommerceClient::class, 'executeRequest');
-            $method->setAccessible(true);
             $method->invoke(null, 'http://127.0.0.1:' . $closedPort . '/x', 'GET', null, 2, 'ck', 'cs', []);
             $this->fail('WooCommerceRequestException-t vártunk.');
         } catch (WooCommerceRequestException $e) {

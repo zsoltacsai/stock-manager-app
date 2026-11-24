@@ -18,11 +18,11 @@ header('Content-Disposition: attachment; filename="eladasok.csv"');
 echo "\xEF\xBB\xBF";
 
 $out = fopen('php://output', 'w');
-fputcsv($out, ['Azonosító', 'Dátum', 'Összeg', 'Fizetési mód', 'Vevő', 'Számlaszám', 'Állapot'], ';');
+fputcsv($out, ['Azonosító', 'Dátum', 'Összeg', 'Fizetési mód', 'Vevő', 'Számlaszám', 'Állapot'], ';', '"', '\\');
 foreach ($sales as $s) {
     fputcsv($out, [
         $s['id'], $s['created_at'], $s['total'], csv_safe($s['payment_method']),
         csv_safe($s['buyer_name'] ?? ''), csv_safe($s['szamlazz_invoice_number'] ?? ''), $s['status'],
-    ], ';');
+    ], ';', '"', '\\');
 }
 fclose($out);

@@ -73,7 +73,6 @@ final class AiProviderFactoryTest extends TestCase
         $settings['openai_model'] = 'gpt-6-astra';
         $provider = AiProviderFactory::create($settings);
         $reflection = new ReflectionProperty(OpenAiProvider::class, 'model');
-        $reflection->setAccessible(true);
         $this->assertSame('gpt-6-astra', $reflection->getValue($provider));
     }
 
@@ -115,7 +114,6 @@ final class AiProviderFactoryTest extends TestCase
         // AnthropicProvider konstruktor docblokkja), egy nem elérhető
         // porttal, hogy sose induljon valódi hálózati hívás.
         $reflection = new ReflectionProperty(AnthropicProvider::class, 'model');
-        $reflection->setAccessible(true);
         $this->assertSame('claude-opus-5-5', $reflection->getValue($provider));
     }
 

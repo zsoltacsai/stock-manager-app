@@ -297,7 +297,6 @@ final class ActionProposalServiceTest extends TestCase
         // UGYANAZZAL a technikával, mint a Fázis 7 history-tesztek
         // backdateLatestAiEvent()-je).
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->prepare("UPDATE ai_action_proposals SET expires_at = datetime('now', '-1 hour') WHERE id = ?")->execute([$row['id']]);
 
@@ -320,7 +319,6 @@ final class ActionProposalServiceTest extends TestCase
         // Ez a fenti hívás rowCount 0-t adna vissza, ha nem lenne még
         // 'pending' — kényszerítsük a valódi 'expired' állapotot direktben:
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->prepare("UPDATE ai_action_proposals SET status = 'expired' WHERE id = ?")->execute([$row['id']]);
 
@@ -387,7 +385,6 @@ final class ActionProposalServiceTest extends TestCase
         $service = new ActionProposalService($db, []);
         $row = $service->createFromFinding($this->sampleFinding(['entity_id' => $productId]), 'daily_intelligence', null, null, null);
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->prepare("UPDATE ai_action_proposals SET expires_at = datetime('now', '-1 hour') WHERE id = ?")->execute([$row['id']]);
 

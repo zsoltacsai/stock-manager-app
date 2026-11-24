@@ -18,7 +18,6 @@ final class ClientServerSchemaTest extends TestCase
     {
         $db = tests_new_database();
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
 
         foreach (['registered_clients', 'client_sessions'] as $table) {
@@ -43,7 +42,6 @@ final class ClientServerSchemaTest extends TestCase
     {
         $db = tests_new_database();
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
 
         $version = (int) $pdo->query('SELECT version FROM schema_version LIMIT 1')->fetchColumn();
@@ -54,7 +52,6 @@ final class ClientServerSchemaTest extends TestCase
     {
         $db = tests_new_database();
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
 
         $pdo->prepare("
@@ -77,10 +74,8 @@ final class ClientServerSchemaTest extends TestCase
         // sémán — ugyanaz a minta, mint a Fázis 1 saját migrációs tesztjeié.
         $db1 = tests_new_database();
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo1 = $pdoProp->getValue($db1);
         $dbPathProp = new ReflectionProperty(Database::class, 'dbConfig');
-        $dbPathProp->setAccessible(true);
         $dbPath = $dbPathProp->getValue($db1)['sqlite']['path'];
         unset($db1);
 
@@ -108,9 +103,7 @@ final class ClientServerSchemaTest extends TestCase
     {
         $db = tests_new_database();
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $dbConfigProp = new ReflectionProperty(Database::class, 'dbConfig');
-        $dbConfigProp->setAccessible(true);
         $dbPath = $dbConfigProp->getValue($db)['sqlite']['path'];
         unset($db);
 

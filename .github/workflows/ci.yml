@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Tests (PHP 8.5, Docker)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t fountaintrade-test .
+      - name: Run PHPUnit
+        run: docker run --rm -v "$GITHUB_WORKSPACE:/app" fountaintrade-test phpunit
+
+  windows:
+    name: Tests (Windows, PHP 8.5)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.5'
+          extensions: curl, fileinfo, gd, mbstring, openssl, pdo_sqlite, sqlite3, zip, pdo_mysql
+          tools: phpunit:10
+      - name: Check ASCII paths
+        shell: pwsh
+        run: |
+          $paths = @($env:GITHUB_WORKSPACE, $env:TEMP, $env:TMP)
+          foreach ($p in $paths) {
+            if ($p -match '[^\x00-\x7F]') { throw "Non-ASCII path: $p" }
+          }
+      - name: Run PHPUnit
+        run: phpunit
+
+  gate:
+    name: CI Gate
+    if: always()
+    needs: [linux, windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require all jobs to succeed
+        run: |
+          test "${{ needs.linux.result }}" = "success"
+          test "${{ needs.windows.result }}" = "success"

@@ -59,7 +59,6 @@ final class ReturnCashSessionRaceTest extends TestCase
     private function fetchReturn(Database $db, int $returnId): array
     {
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $stmt = $pdo->prepare('SELECT * FROM returns WHERE id = ?');
         $stmt->execute([$returnId]);

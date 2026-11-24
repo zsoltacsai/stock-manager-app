@@ -60,7 +60,6 @@ final class AiRateLimiterTest extends TestCase
         $staffId = $db->saveStaff(['name' => 'Teszt', 'pin' => '1234', 'role' => 'admin']);
         $db->logAudit($staffId, 'ai_agent_run', 'ai_agent', null, 'teszt', 30);
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->exec("UPDATE audit_log SET created_at = datetime('now', '-1 hour')");
 

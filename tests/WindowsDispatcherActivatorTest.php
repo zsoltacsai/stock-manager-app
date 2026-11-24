@@ -72,6 +72,10 @@ final class WindowsDispatcherActivatorTest extends TestCase
 
     public function testLegacyLauncherIsRewrittenToDispatcherInvocationPreservingHostPortAndWebroot(): void
     {
+        if (PHP_OS_FAMILY !== 'Windows') {
+            $this->markTestSkipped('Csak Windowson fut.');
+        }
+
         file_put_contents($this->tmpRoot . '/tools/http-dispatcher.php', '<?php // stub');
         $this->writeLegacyVbs('C:\\php\\php.exe', '127.0.0.1:8000', 'C:\\FountainTrade\\webroot');
 
@@ -145,6 +149,10 @@ final class WindowsDispatcherActivatorTest extends TestCase
 
     public function testIsPendingRestartTrueWhenCurrentRequestPortMatchesLegacyLauncherPort(): void
     {
+        if (PHP_OS_FAMILY !== 'Windows') {
+            $this->markTestSkipped('Csak Windowson fut.');
+        }
+
         file_put_contents($this->tmpRoot . '/tools/http-dispatcher.php', '<?php // stub');
         $this->writeLegacyVbs('C:\\php\\php.exe', '127.0.0.1:8000', 'C:\\FountainTrade\\webroot');
 
@@ -154,6 +162,10 @@ final class WindowsDispatcherActivatorTest extends TestCase
 
     public function testIsPendingRestartTrueWhenDispatcherLauncherPortStillServesDirectly(): void
     {
+        if (PHP_OS_FAMILY !== 'Windows') {
+            $this->markTestSkipped('Csak Windowson fut.');
+        }
+
         file_put_contents($this->tmpRoot . '/tools/http-dispatcher.php', '<?php // stub');
         $dispatcherScript = $this->tmpRoot . '/tools/http-dispatcher.php';
         $arguments = '"' . $dispatcherScript . '" --listen=127.0.0.1:8000 --webroot="C:\\FountainTrade\\webroot" --workers=3 --background-workers=1';

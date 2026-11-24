@@ -134,7 +134,6 @@ PHP);
         }
         $raw = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $json = json_decode((string) $raw, true);
         return ['status' => $status, 'body' => (string) $raw, 'json' => is_array($json) ? $json : null];
     }

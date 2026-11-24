@@ -47,7 +47,6 @@ final class BackupManagerTest extends TestCase
     private function invokePrivate(object $obj, string $method, array $args)
     {
         $ref = new ReflectionMethod(get_class($obj), $method);
-        $ref->setAccessible(true);
         return $ref->invokeArgs($obj, $args);
     }
 

@@ -94,7 +94,6 @@ final class ClientServerHealth
         $body = curl_exec($ch);
         $curlErrno = curl_errno($ch);
         $httpStatus = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
 
         if ($body === false || $curlErrno !== 0) {
             $state['server_reachable'] = false;

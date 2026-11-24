@@ -136,7 +136,6 @@ final class ConcurrencyLifecycleHttpTest extends TestCase
         $ch = self::handle($server, $method, $path, $body, $headers, $jar, $raw);
         $out = (string) curl_exec($ch);
         $r = self::responseOf($ch, $out);
-        curl_close($ch);
         return $r;
     }
 
@@ -215,7 +214,6 @@ final class ConcurrencyLifecycleHttpTest extends TestCase
             $out[$i] = self::responseOf($ch, (string) curl_multi_getcontent($ch));
             curl_multi_remove_handle($multi, $ch);
         }
-        curl_multi_close($multi);
         return $out;
     }
 

@@ -41,7 +41,6 @@ class LowStockNotifier
             CURLOPT_TIMEOUT        => 8,
         ] + UrlSafety::pinnedCurlOptions($url, (string) $resolvedIp));
         @curl_exec($ch);
-        curl_close($ch);
     }
 
     private static function sendEmail(string $to, array $products): void

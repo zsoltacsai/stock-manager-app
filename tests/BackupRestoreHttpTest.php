@@ -182,7 +182,6 @@ final class BackupRestoreHttpTest extends TestCase
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $headerSize = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
-        curl_close($ch);
 
         $rawHeaders = substr($raw, 0, $headerSize);
         $body = substr($raw, $headerSize);
@@ -214,7 +213,6 @@ final class BackupRestoreHttpTest extends TestCase
             self::fail('curl hiba: ' . curl_error($ch));
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $json = json_decode((string) $raw, true);
         return ['status' => $status, 'json' => is_array($json) ? $json : null, 'body' => $raw];
     }

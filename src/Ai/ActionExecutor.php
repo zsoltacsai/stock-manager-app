@@ -103,15 +103,16 @@ final class ActionExecutor
         $staleExecutingAfterMinutes = max(5, (int) ($this->appSettings['ai_action_execution_stale_minutes'] ?? self::DEFAULT_STALE_EXECUTING_MINUTES));
         $claimed = $this->db->claimActionProposalExecution($proposalId, ['approved', 'execution_failed'], $staleExecutingAfterMinutes);
         if (!$claimed) {
+            if ($this->db->expireUnexecutedActionProposal($proposalId, $staleExecutingAfterMinutes)) {
+                $this->audit($proposalId, $staffId, 'execution_rejected', 'info', 'failure', 'A javaslat lejárt, nem hajtható végre.');
+                return ['ok' => false, 'reason' => 'expired'];
+            }
             $fresh = $this->db->getActionProposal($proposalId);
             $status = $fresh['status'] ?? 'unknown';
             if ($status === 'executed') {
                 return ['ok' => true, 'status' => 'executed', 'result' => $this->decodeResult($fresh), 'already_executed' => true];
             }
-            // AI-03: a claim a lejárat miatt is elbukhat — egy jóváhagyott,
-            // de lejárt javaslat 'expired' lesz, és SOSE hajtódik végre.
-            if ($this->db->expireUnexecutedActionProposal($proposalId, $staleExecutingAfterMinutes)
-                || $status === 'expired') {
+            if ($status === 'expired') {
                 $this->audit($proposalId, $staffId, 'execution_rejected', 'info', 'failure', 'A javaslat lejárt, nem hajtható végre.');
                 return ['ok' => false, 'reason' => 'expired'];
             }

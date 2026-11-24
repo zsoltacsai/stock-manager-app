@@ -260,7 +260,6 @@ PHP);
         $ch = self::curlHandle($port, $method, $path, $body, $headers, $jar, $timeoutMs);
         $raw = curl_exec($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-        curl_close($ch);
         $json = json_decode((string) $raw, true);
         return ['status' => $status, 'json' => is_array($json) ? $json : null, 'body' => (string) $raw];
     }
@@ -461,7 +460,6 @@ PHP);
         $body = (string) curl_multi_getcontent($ch);
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         curl_multi_remove_handle($mh, $ch);
-        curl_multi_close($mh);
         return ['status' => $status, 'body' => $body];
     }
 

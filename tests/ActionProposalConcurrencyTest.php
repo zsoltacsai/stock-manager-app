@@ -208,7 +208,6 @@ final class ActionProposalConcurrencyTest extends TestCase
 
         $db = new Database(['driver' => 'sqlite', 'sqlite' => ['path' => $dbPath]], $projectRoot);
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $pdo->prepare("UPDATE ai_action_proposals SET expires_at = datetime('now', '-1 hour') WHERE id = ?")->execute([$proposalId]);
         unset($db);

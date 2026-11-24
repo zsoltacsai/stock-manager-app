@@ -120,7 +120,6 @@ final class CashSessionSaleRaceTest extends TestCase
     private function fetchSale(Database $db, int $saleId): array
     {
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         $pdo = $pdoProp->getValue($db);
         $stmt = $pdo->prepare('SELECT * FROM sales WHERE id = ?');
         $stmt->execute([$saleId]);

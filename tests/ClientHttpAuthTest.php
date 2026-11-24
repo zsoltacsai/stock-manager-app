@@ -214,7 +214,6 @@ final class ClientHttpAuthTest extends TestCase
         }
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
         $headerSize = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
-        curl_close($ch);
 
         $rawHeaders = substr($raw, 0, $headerSize);
         $bodyOut = substr($raw, $headerSize);
@@ -273,7 +272,6 @@ final class ClientHttpAuthTest extends TestCase
     private static function rawPdo(Database $db): PDO
     {
         $pdoProp = new ReflectionProperty(Database::class, 'pdo');
-        $pdoProp->setAccessible(true);
         return $pdoProp->getValue($db);
     }
 

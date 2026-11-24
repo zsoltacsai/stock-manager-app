@@ -51,3 +51,4 @@ Thumbs.db
 # minden futtatáskor újragenerálódnak — sose kerülhetnek verziókezelésbe.
 /tools/run-server-hidden.vbs
 /tools/run-cron-*.vbs
+/data/*.sqlite.migrate.lock

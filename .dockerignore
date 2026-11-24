@@ -4,3 +4,4 @@
 data/*.sqlite*
 data/backups
 invoices/*
+data/*.sqlite.migrate.lock

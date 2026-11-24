@@ -133,14 +133,42 @@ class Database
         }
     }
 
-    private function ensureSchema(string $schemaPath): void
+    private function readSchemaVersion(): int
     {
         try {
-            $version = (int) $this->pdo->query('SELECT version FROM schema_version LIMIT 1')->fetchColumn();
+            return (int) $this->pdo->query('SELECT version FROM schema_version LIMIT 1')->fetchColumn();
         } catch (PDOException $e) {
-            $version = $this->hasTable('products') ? 1 : 0;
+            return $this->hasTable('products') ? 1 : 0;
+        }
+    }
+
+    private function ensureSchema(string $schemaPath): void
+    {
+        if ($this->readSchemaVersion() >= self::SCHEMA_VERSION) {
+            return;
         }
 
+        $lock = null;
+        if ($this->driver === 'sqlite') {
+            $lock = @fopen($this->dbConfig['sqlite']['path'] . '.migrate.lock', 'c');
+            if ($lock !== false) {
+                flock($lock, LOCK_EX);
+            }
+        }
+
+        try {
+            $this->runMigrations($schemaPath);
+        } finally {
+            if (is_resource($lock)) {
+                flock($lock, LOCK_UN);
+                fclose($lock);
+            }
+        }
+    }
+
+    private function runMigrations(string $schemaPath): void
+    {
+        $version = $this->readSchemaVersion();
         if ($version >= self::SCHEMA_VERSION) {
             return;
         }

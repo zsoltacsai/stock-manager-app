@@ -56,7 +56,7 @@
     C:\ProgramData\FountainTrade.
 
 .PARAMETER PhpDir
-    A PHP célkönyvtára, ha telepíteni kell. Alapértelmezett: C:\tools\php83.
+    A PHP célkönyvtára, ha telepíteni kell. Alapértelmezett: C:\tools\php85.
 
 .PARAMETER PhpPath
     Egy MÁR TELEPÍTETT php.exe teljes útvonala — ha meg van adva, a szkript
@@ -99,7 +99,7 @@
 [CmdletBinding()]
 param(
     [string]$InstallPath,
-    [string]$PhpDir = 'C:\tools\php83',
+    [string]$PhpDir = 'C:\tools\php85',
     [string]$PhpPath,
     [int]$Port = 8000,
     [string]$CronToken,
@@ -519,7 +519,7 @@ function Install-PhpFromOfficialSource {
         Expand-Archive -Path $tempZip -DestinationPath $TargetDir -Force
         Remove-Item $tempZip -Force -ErrorAction SilentlyContinue
 
-        Write-Ok "PHP $($v83.version) telepítve (SHA-256 ellenőrizve) ide: $TargetDir"
+        Write-Ok "PHP $($v85.version) telepítve (SHA-256 ellenőrizve) ide: $TargetDir"
         return (Join-Path $TargetDir 'php.exe')
     } catch {
         Write-Warn2 "A hivatalos windows.php.net forrásból történő telepítés sikertelen: $($_.Exception.Message)"

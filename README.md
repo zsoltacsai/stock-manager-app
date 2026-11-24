@@ -1578,7 +1578,7 @@ telepítés percekig tarthat — HTTP-timeout-nak sose szabad kiszolgáltatva
 lennie):
 
 ```
-0 4 * * * /usr/bin/php8.3 /var/www/stock-manager-app/tools/update-install-cli.php >> /var/log/fountaintrade-update.log 2>&1
+0 4 * * * /usr/bin/php8.5 /var/www/stock-manager-app/tools/update-install-cli.php >> /var/log/fountaintrade-update.log 2>&1
 ```
 
 Ez a szkript saját maga ellenőriz (nem kell külön `update-check-run.php`
@@ -1589,7 +1589,7 @@ előtte), és csak akkor telepít, ha ténylegesen van újabb, érvényes releas
 `config/config.php` `update.php_cli_binary` mezője — a tényleges
 migráció/egészség-ellenőrzés egy VALÓDI CLI PHP-folyamatban fut (lásd
 lentebb), amihez a rendszer CLI PHP-jának elérési útja kell (pl.
-`/usr/bin/php8.3`), NEM a php-fpm futtatható. Ha ez hibásan van
+`/usr/bin/php8.5`), NEM a php-fpm futtatható. Ha ez hibásan van
 beállítva, a telepítés az ELŐKÉSZÍTÉS-ellenőrzés (preflight) szakaszban,
 MIELŐTT bármi production-fájlhoz nyúlna, egyértelmű hibával leáll.
 

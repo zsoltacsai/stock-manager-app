@@ -138,6 +138,14 @@ A `fountaintrade/index.html` egyoldalas bemutató oldal (képernyőkép: `screen
 
 Újabb bejegyzés kerüljön legfelülre. Formátum: dátum, ki (Claude vagy Codex), mi készült, mi van kipróbálva, mi a következő lépés.
 
+
+### 2026-11-25, Codex (Elliot átadás)
+- A felhasználó megadta a projekt repóját: `zsoltacsai/stock-manager-app`. GitHubon ellenőriztem, hogy ez a FountainTrade tár; elolvastam az `AGENTS.md`, `README.md`, `ROADMAP.md`, `docs/ARCHITEKTURA.md` és `CHANGELOG.md` aktuális `main ágú példányait.
+- Rögzített repoállapot: védett `main`, a vizsgálatkor elérhető legfrissebb commit `28827fcf5c88e0d6d96bd573a0906e258f49f735` (2026-11-23); az összefoglaló szerint az alkalmazás verziója 1.6.0. A GitHub issue-keresés FountainTrade-találatot nem adott.
+- Áttekintettem a projekt fő kereteit: PHP 8.5 minimumra vonatkozó újabb döntés (a README még PHP 8.1+/8.3-at ír, tehát eltérés van), a Laravel-alapú, közös `tenant_id`-s adatbázisú SaaS irány, moduláris monolit, 12 órás offline kassza, Vue 3/Inertia vezérlőpult és külön PWA kassza. Részletek az architektúratervben és a fenti forrásokban.
+- Nem módosítottam kódot, beállítást, issue-t vagy más projektállapotot; nem futtattam tesztet. Ez az átadás az egyetlen projektbeli írás.
+- Következő: az Owner konkrét feladatának megvárása. Munkakezdéskor ellenőrizd a legfrissebb `AGENTS.md` átadási naplót, a changelogot és az érintett modul szabályait; kódmódosítás előtt nézd meg, hogy a feladat nincs-e már megoldva. A README PHP-követelmény eltérését ne tekintsd automatikusan megoldottnak, amíg nincs külön feladat rá.
+
 ### 2026-11-24, Claude (chat)
 - A tár (`zsoltacsai/stock-manager-app`, main, 1.6.0) átvizsgálva, az `AGENTS.md` ehhez igazítva. Az előző, régebbi chat-másolat alapján írt változat (séma 12, 17 oldal, közös jelszó) elavult volt, ez a fájl váltja.
 - Döntések: minimum PHP 8.5 (a Laravel 13 támogatja), Laravel, közös adatbázis `tenant_id`-vel, offline kassza az első felhős verzióban (12 órás korlát a legutóbbi szinkrontól), böngészős nyomtatás, Inertia és Vue 3 a vezérlőpulton és külön Vue PWA a kasszán, WebP alapértelmezetten és Pepitához JPG.

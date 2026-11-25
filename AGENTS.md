@@ -140,7 +140,7 @@ A `fountaintrade/index.html` egyoldalas bemutató oldal (képernyőkép: `screen
 
 
 ### 2026-11-25, Codex (Elliot átadás)
-- A felhasználó megadta a projekt repóját: `zsoltacsai/stock-manager-app`. GitHubon ellenőriztem, hogy ez a FountainTrade tár; elolvastam az `AGENTS.md`, `README.md`, `ROADMAP.md`, `docs/ARCHITEKTURA.md` és `CHANGELOG.md` aktuális `main ágú példányait.
+- A felhasználó megadta a projekt repóját: `zsoltacsai/stock-manager-app`. GitHubon ellenőriztem, hogy ez a FountainTrade tár; elolvastam az `AGENTS.md`, `README.md`, `ROADMAP.md`, `docs/ARCHITEKTURA.md` és `CHANGELOG.md` aktuális `main` ágon található példányait.
 - Rögzített repoállapot: védett `main`, a vizsgálatkor elérhető legfrissebb commit `28827fcf5c88e0d6d96bd573a0906e258f49f735` (2026-11-23); az összefoglaló szerint az alkalmazás verziója 1.6.0. A GitHub issue-keresés FountainTrade-találatot nem adott.
 - Áttekintettem a projekt fő kereteit: PHP 8.5 minimumra vonatkozó újabb döntés (a README még PHP 8.1+/8.3-at ír, tehát eltérés van), a Laravel-alapú, közös `tenant_id`-s adatbázisú SaaS irány, moduláris monolit, 12 órás offline kassza, Vue 3/Inertia vezérlőpult és külön PWA kassza. Részletek az architektúratervben és a fenti forrásokban.
 - Nem módosítottam kódot, beállítást, issue-t vagy más projektállapotot; nem futtattam tesztet. Ez az átadás az egyetlen projektbeli írás.

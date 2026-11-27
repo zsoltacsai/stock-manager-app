@@ -144,6 +144,7 @@ A `fountaintrade/index.html` egyoldalas bemutató oldal (képernyőkép: `screen
 ### 2026-11-27, Claude (Claude Code), PHP-minimum kitétel a tervben
 - Döntés (a felhasználó kérésére): a PHP 8.5 a minimum verzió, amin a rendszer fut; 8.5 alatti PHP-t nem használunk. A `fountaintrade-plan.md` 1. szakasza (Alap) és 11. szakasza (PHP sor) ezt most kifejezetten rögzíti.
 - Adatbázis (elfogadva a felhasználó által): MariaDB éles és teszt; SQLite csak gyors egységtesztekhez. A terv 11. szakaszában rögzítve.
+- Új igény (jövőbeli megrendelő, 2026-11-27): eladáskor kasszacsilingelés a POS-on, a Beállítások → Kassza menüpontban be- és kikapcsolható. A terv 19. pontjának „Kassza és bolt” táblájában rögzítve (`pos.sale_sound.enabled`, alapból ki).
 - Nem változott: a tervezett Docker image, a CI és a teszt parancsai eleve PHP 8.5-öt használnak. Kód nem készült.
 - Kipróbálva: nincs (csak dokumentáció módosult).
 - Következő: a 0. szakasz indulása új tárban; a `composer.json` `php` követelménye ennek megfelelően `^8.5` legyen (ellenőrzendő a kezdés előtt).

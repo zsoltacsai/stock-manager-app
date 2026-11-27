@@ -691,6 +691,7 @@ A Shoprenter és az UNAS a webshop-motorokkal azonos csomagszabályt kap (Üzlet
 | **Bankkártya-terminál** | `Payments.Terminal` mag + `Payments.SumUp`, `Payments.StripeTerminal` | az összeg a kasszából a terminálra megy, a sikeres fizetés visszaigazolása lezárja az eladást; **induló szolgáltatók: SumUp és Stripe Terminal** (döntve); a hazai bankok terminálja figyelendő (lent); offline módban a terminál nélküli kézi rögzítés marad |
 | **Vevőkijelző** | `POS.CustomerDisplay` | második képernyő vagy tablet a böngészőben, párosítva a kasszával: tételek, végösszeg, kedvezmény, QR a digitális nyugtához |
 | **Digitális nyugta** | POS | QR-kód vagy e-mail papír helyett (az 1.x titkos nyugta-token mintájára) |
+| **Kasszacsilingelés eladáskor** | POS | a sikeres eladás hangot ad (kasszacsengő). A Beállítások → Kassza menüpontban be- és kikapcsolható, bérlői szinten, alapból kikapcsolva. A hang a PWA-ban van tárolva, így offline is szól. Beállításkulcs: `pos.sale_sound.enabled`. Eredete: jövőbeli megrendelő kérése (2026-11-27). |
 | **Mobil leltár kamerával** | `Inventory.MobileCount` | a PWA a telefon kamerájával olvassa a vonalkódot, darabszám, offline is, szinkron után a leltárba kerül |
 | **NTAK adatszolgáltatás** | `Hospitality.NTAK` | magyar vendéglátós bérlőknek kötelező adatszolgáltatás; vendéglátós profillal (asztalok, rendelés, foodora) együtt; a hivatalos NTAK-specifikációt és a tanúsítási folyamatot kezdés előtt ellenőrizni kell |
 

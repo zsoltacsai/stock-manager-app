@@ -436,14 +436,14 @@ Külön útvonal (`/admin`), külön guard, kötelező 2FA, külön audit.
 | Adatbázis | **MariaDB** éles és teszt (döntve, 2026-11-27), SQLite csak gyors egységtesztekhez |
 | Sor, cache, munkamenet | Redis, Laravel Horizon |
 | Ütemező | `schedule:work` külön konténerben |
-| Fájlok | S3-kompatibilis tár (fejlesztésben MinIO), képek WebP-re, Pepitához JPG |
+| Fájlok | S3-kompatibilis tár (döntve, 2026-11-27): **élesben szolgáltatott S3** (pl. Contabo Object Storage, Hetzner, Backblaze B2 vagy Cloudflare R2; a választás a 0.9-es mérésnél), saját objektumtár nem fut a VPS-en; **fejlesztésben és tesztben RustFS** (Apache 2.0). A MinIO kiesett: a hivatalos image megszűnt, a közösségi fork egy szereplőtől függ. Laravel S3-meghajtó: `league/flysystem-aws-s3-v3`. Képek WebP-re, Pepitához JPG |
 | E-mail | Laravel Mail, fejlesztésben Mailpit |
 | Frontend | Vite, Vue 3, Inertia; kassza: Vue 3 PWA, Workbox, Dexie (IndexedDB), TypeScript a szinkron rétegben |
 | Tesztek | Pest vagy PHPUnit (Laravel 13 alapértelmezése szerint), Vitest a frontendhez, Playwright a kassza végponttól végpontig tesztjéhez |
 | Minőség | Larastan/PHPStan, Pint, architektúra-teszt a modulhatárokra |
 | Hibafigyelés | Sentry (vagy önhosztolt GlitchTip) |
 
-`compose.yaml` szolgáltatások: `app`, `web` (Caddy vagy nginx), `worker`, `scheduler`, `mariadb`, `redis`, `minio`, `mailpit`, `vite` (fejlesztés); `test` profil a CI-hez.
+`compose.yaml` szolgáltatások: `app`, `web` (Caddy vagy nginx), `worker`, `scheduler`, `mariadb`, `redis`, `rustfs`, `mailpit`, `vite` (fejlesztés); `test` profil a CI-hez.
 
 ## 12. Marketplace-összeköttetések (Channels)
 
@@ -1085,7 +1085,7 @@ Az 1–4. pontokra (külföldi számla, adózás, osztrák aláírás) a javasla
 |---|---|---|
 | 0.1 | Új tár létrehozása (`fountaintrade`), alapértelmezett ág, védelmi szabályok | a tárban van az alap README és a `.gitignore`; a `main` védett |
 | 0.2 | Laravel 13 váz, PHP 8.5, Inertia és Vue 3 (a hivatalos starter kit alapján, a szükséges részeket megtartva) | `composer install` és `npm run build` hibátlanul lefut Dockerben |
-| 0.3 | Docker: `Dockerfile` (php-fpm, nginx), `compose.yaml` (app, mariadb, redis, mailpit, minio), `test` profil | `docker compose up` és `docker compose run --rm test` lefut a B16-os gépen |
+| 0.3 | Docker: `Dockerfile` (php-fpm, nginx), `compose.yaml` (app, mariadb, redis, mailpit, rustfs; eredetileg minio), `test` profil | `docker compose up` és `docker compose run --rm test` lefut a B16-os gépen |
 | 0.4 | Laravel Boost és a saját `ft-*` skillek alapkészlete (lásd 20. pont: 8 darab) | a skillek az `.ai/skills/` alatt vannak, a Boost telepítve |
 | 0.5 | Modul-váz: `modules/` mappa, a `ModuleManager` üres implementációja, egy minta modul (`Core`) `module.json`-nel és modul-`AGENTS.md`-vel | a minta modul betöltődik, és a szerződéses teszt zöld |
 | 0.6 | CI: lint (Pint, PHPStan/Larastan), tesztek, architektúra-teszt (modulhatár), a `CI Gate` névvel kötelező ellenőrzés | a PR-en lefut, a self-hosted runner és a GitHub kapcsolat működik |

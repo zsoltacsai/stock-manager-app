@@ -8,7 +8,7 @@ Alapja: `AGENTS.md`, `docs/ARCHITEKTURA.md` (elfogadott felhős irány), `README
 | Téma | Terv |
 |---|---|
 | Verzió | **FountainTrade 2.0.0** az első kiadás. Az 1.x ág karbantartási ágként él tovább (a pilot ügyfeleknek), új funkció csak a 2.x-be kerül. |
-| Alap | Teljesen új kódbázis Laravelen (a `docs/ARCHITEKTURA.md` szerint Laravel 13, PHP 8.5 minimum, `declare(strict_types=1)`). Az 1.x kódot nem portoljuk soronként: az üzleti szabályokat és a 2198 tesztet specifikációként használjuk. |
+| Alap | Teljesen új kódbázis Laravelen (a `docs/ARCHITEKTURA.md` szerint Laravel 13, **PHP 8.5 minimum, ez alatt nem fut és nem támogatott**, `declare(strict_types=1)`). Az 1.x kódot nem portoljuk soronként: az üzleti szabályokat és a 2198 tesztet specifikációként használjuk. |
 | Felépítés | Moduláris monolit: egy alkalmazás, belül szigorúan elválasztott, külön verziózott modulokkal. |
 | Bérlők | Közös adatbázis, `tenant_id` minden bérlői táblában, központi globális szűrővel (elfogadott döntés). |
 | Felhasználók | Több bérlő, bérlőnként több felhasználó, szerepkörök és jogosultságok, kasszán gyors PIN. |
@@ -431,9 +431,9 @@ Külön útvonal (`/admin`), külön guard, kötelező 2FA, külön audit.
 
 | Elem | Terv |
 |---|---|
-| PHP | 8.5, `php-fpm` vagy FrankenPHP (döntendő; FrankenPHP egyszerűbb image-et ad) |
+| PHP | **8.5 a minimum, amelyen a rendszer fut** (döntve, 2026-11-27); 8.5 alatti verziót nem használunk, sem fejlesztésben, sem tesztben, sem a Docker image-ben. `php-fpm` vagy FrankenPHP (döntendő; FrankenPHP egyszerűbb image-et ad) |
 | Keretrendszer | Laravel 13 |
-| Adatbázis | MariaDB éles és teszt, SQLite csak gyors egységtesztekhez |
+| Adatbázis | **MariaDB** éles és teszt (döntve, 2026-11-27), SQLite csak gyors egységtesztekhez |
 | Sor, cache, munkamenet | Redis, Laravel Horizon |
 | Ütemező | `schedule:work` külön konténerben |
 | Fájlok | S3-kompatibilis tár (fejlesztésben MinIO), képek WebP-re, Pepitához JPG |

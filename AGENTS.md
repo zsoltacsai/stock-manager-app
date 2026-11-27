@@ -141,6 +141,13 @@ A `fountaintrade/index.html` egyoldalas bemutató oldal (képernyőkép: `screen
 
 Újabb bejegyzés kerüljön legfelülre. Formátum: dátum, ki (Claude vagy Codex), mi készült, mi van kipróbálva, mi a következő lépés.
 
+### 2026-11-27, Claude (Claude Code), PHP-minimum kitétel a tervben
+- Döntés (a felhasználó kérésére): a PHP 8.5 a minimum verzió, amin a rendszer fut; 8.5 alatti PHP-t nem használunk. A `fountaintrade-plan.md` 1. szakasza (Alap) és 11. szakasza (PHP sor) ezt most kifejezetten rögzíti.
+- Adatbázis (elfogadva a felhasználó által): MariaDB éles és teszt; SQLite csak gyors egységtesztekhez. A terv 11. szakaszában rögzítve.
+- Nem változott: a tervezett Docker image, a CI és a teszt parancsai eleve PHP 8.5-öt használnak. Kód nem készült.
+- Kipróbálva: nincs (csak dokumentáció módosult).
+- Következő: a 0. szakasz indulása új tárban; a `composer.json` `php` követelménye ennek megfelelően `^8.5` legyen (ellenőrzendő a kezdés előtt).
+
 ### 2026-11-27, Claude (Claude Code), FountainTrade 2.0 terv
 - Csak tervezés, kód nem módosult. Készült: `fountaintrade-plan.md` (a tár gyökerében, nincs commitolva), és ez a bejegyzés, valamint egy hivatkozás az „Architektúra” alatt.
 - A terv tartalma: az 1.6.0 funkcióleltára és célmoduljai (a `schema.sql` táblái, a `src/` osztályai és a `webroot/api/` 173 végpontja alapján); moduláris monolit Laravel 13-on, modulonként Composer-csomag `module.json` leíróval; bérlők közös adatbázisban `tenant_id`-val; szerepkörök, regisztráció a számlázók adatigénye szerint; többnyelvűség fordítófájlokkal (en, hu); rendszergazdai felület; egy kattintásos frissítés aláírt Docker image-ből; országok, devizák, MNB-árfolyam; marketplace és webáruház csatornák; előfizetés; méretezés 500 bérlőre; adatátvitel az 1.x-ből; ütemterv; több ügynökös fejlesztés és skillek.

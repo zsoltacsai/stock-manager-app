@@ -826,7 +826,7 @@ Alapelv: **egy ügynök = egy modul = egy ág (worktree)**. A modulhatárok (3. 
 | **Payments** | `Payments.Terminal`, SumUp, Stripe Terminal | |
 | **Reports és AI** | Reports, AI | |
 | **DevOps és kiadás** | Docker, CI, frissítő ügynök, állapotoldal, mentés | |
-| **QA és biztonság** | nem fejleszt; review, bérlő-elkülönítés, végponttól végpontig tesztek, biztonsági átnézés | minden modul PR-jét átnézi beolvasztás előtt |
+| **QA és biztonság** | nem fejleszt; review, bérlő-elkülönítés, végponttól végpontig tesztek, biztonsági átnézés; **egy másik AI-ügynök végzi, nem az, amelyik a PR-t írta** (döntve, 2026-11-28) | minden modul PR-jét átnézi beolvasztás előtt |
 
 ### Hullámok (mi mehet párhuzamosan)
 1. **Sorban:** Architekt, majd Core alap (bérlő, felhasználó, Money, modulbetöltő, szerződések). Amíg ez nincs kész, más modul nem indul.
@@ -1179,7 +1179,6 @@ A 25. pont javaslatait a tulajdonos elfogadta, azzal a kitétellel, hogy **a 2.0
 7. **Belső pilot első.** Egyetlen, belső bérlő fut a production-ön a 1–5. szakasz alatt; az első valós ügyfél csak a 10. szakasz (pilot) után.
 8. **Visszaállítási próba havonta** és az első éles telepítés előtt.
 9. **Telepítési napló és riasztás.** Minden kiadás eredménye, időtartama és visszalépése naplózott; sikertelen telepítésnél értesítés.
-10. **A wpcaregrid-tapasztalat hatóköre.** Pontosan nem ismerem a wpcaregrid-projekt hibaesetét. Kérem, írd le, mi okozta a hetekig tartó leállást (pl. az újratelepítés lépései, a mentés hiánya, a jogosultságok, a DNS vagy a tanúsítvány), hogy ezeket a 0.x és 10. pontokban külön kezelhessük.
 
 ### A 0. szakasz módosításai (25. pont, B. táblázat)
 - **0.3** Docker: az éles compose-fájl és a helyi tesztkörnyezet külön fájl (nem azonos).
@@ -1193,5 +1192,4 @@ A 25. pont javaslatait a tulajdonos elfogadta, azzal a kitétellel, hogy **a 2.0
 A staging külön VPS, a következő esetekben: (a) az első fizető ügyfél előtt, vagy (b) a 2.0.0 kiadása előtt, amelyik előbb van. Addig a helyi Docker a B16-os gépen a tesztkörnyezet.
 
 ### Nyitott, a tulajdonosé
-1. A wpcaregrid-eset részletei (lásd 10. tétel).
-2. A belső pilot bérlője: az 1.x-es bolt átállási idővonala (az 1.x-en marad, amíg a 2.0 nem éri el a paritást).
+1. A belső pilot bérlője: az 1.x-es bolt átállási idővonala (az 1.x-en marad, amíg a 2.0 nem éri el a paritást).

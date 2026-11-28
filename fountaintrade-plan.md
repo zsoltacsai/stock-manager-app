@@ -648,7 +648,7 @@ Nyitott, javaslat jóváhagyásra vár (a 25. pont részletezi):
 6. **Jogosultság-csomag:** `spatie/laravel-permission`, csapat-módban (javaslat: 25. pont, 6. tétel).
 7. **Futtató:** php-fpm és nginx; FrankenPHP csak mérés után (javaslat: 25. pont, 7. tétel).
 8. **NAV-adószám lekérdezés:** platform technikai felhasználóval, GDPR-megfelelő tárolással (javaslat: 25. pont, 8. tétel).
-9. **Hosting:** Contabo VPS a stagingre és a belső pilotra; a 500 bérlős éles környezet méretét terheléses teszt dönti el (javaslat: 25. pont, 9. tétel).
+9. **Hosting:** Contabo VPS. **Éles: 6 vCPU / 12 GB, alkalmazás és MariaDB egy gépen; belső pilot és staging: 4 vCPU / 8 GB** (döntve, 2026-11-28, a 0.9-es mérés alapján, `docs/load-test.md`). A mérés a B16-on korlátozott konténerekkel készült becslés, a valódi VPS-en meg kell ismételni. Külön adatbázisgép akkor, ha a valós csúcsban a CPU tartósan 60–70% fölött van és ennek legalább fele a MariaDB-é, vagy a buffer pool találati aránya 99% alá esik.
 10. **CI:** self-hosted runner a VPS-en, izolált konténerben (javaslat: 25. pont, 10. tétel).
 11. **AI modul:** 2.1 (javaslat: 25. pont, 11. tétel).
 12. **Árfolyam a NAV-számlán:** MNB a teljesítés napján (javaslat: 25. pont, 12. tétel), könyvelővel megerősítendő.

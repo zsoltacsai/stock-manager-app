@@ -175,7 +175,7 @@ Külső (harmadik féltől származó) modul futás közbeni telepítése a 2.0-
 - Az 1.x „engedékeny admin-kapu, ha nincs PIN-es dolgozó” viselkedés megszűnik: minden kérés felhasználóhoz kötött.
 - Belépés: e-mail + jelszó, e-mail megerősítés, jelszó-visszaállítás, meghívás e-mailben, opcionális 2FA (TOTP) a tulajdonosnak és a rendszergazdának kötelező. Laravel Fortify.
 - Kassza: eszköz párosítása tokennel (Sanctum), a pénztárosok PIN-nel váltanak az eszközön; a PIN csak párosított eszközön érvényes, rate limittel.
-- Megmaradó biztonsági elvek az 1.x-ből: minden adat és művelet csak API-n át, CSRF, SameSite=Strict, rate limit, XSS-védelem, a nyugta-QR titkos tokenje nem kerül lista- vagy részlet-válaszba, a hibaválasz nem tartalmaz SQL-t, útvonalat vagy titkot.
+- Megmaradó biztonsági elvek az 1.x-ből: minden adat és művelet csak API-n át, CSRF token minden állapotváltoztató kérésen, munkamenet-süti SameSite=Lax (döntve, 2026-11-28; a Strict eltöri a levélből, fizetésből és OAuth-ból visszatérő linkeket), rate limit, XSS-védelem, a nyugta-QR titkos tokenje nem kerül lista- vagy részlet-válaszba, a hibaválasz nem tartalmaz SQL-t, útvonalat vagy titkot.
 
 ## 5. Előfizetési csomagok, kuponok, fizetés
 

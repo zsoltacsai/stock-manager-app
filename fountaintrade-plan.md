@@ -436,7 +436,7 @@ Cél: séma-törlés leállás nélkül, a visszalépés végig működjön.
 
 - Átnevezés is így: új oszlop, kettős írás, átmásolás, olvasás az újból, majd a régi törlése. Közvetlen `RENAME` nincs.
 - Expand-migrációk: `database/migrations/` (modulonként is). Contract-migrációk: külön `database/migrations/contract/` mappa, mindegyik kötelező `#[UnusedSince('X.Y.Z')]` jelöléssel (melyik verzió óta nem használja a kód).
-- A telepítő (`ft:migrate`): expand fázisban, az átváltás előtt destruktív utasítás tilos; contract fázisban (a régi szín leállítása után) csak a contract mappa fut, és csak ha a telepített verzió legalább két kiadással későbbi az `UnusedSince`-nél, és a visszalépési cél legalább az `UnusedSince` verzió.
+- A telepítő (`ft:migrate`): expand fázisban, az átváltás előtt destruktív utasítás tilos; contract fázisban (a régi szín leállítása után) csak a contract mappa fut, és csak ha a telepített verzió a kiadási manifest kiadáslistája szerint legalább két kiadással későbbi az `UnusedSince`-nél (N → legalább N+2). A contract után a visszalépési határ N+1: N-re már nem lehet visszalépni, mert átnevezésnél az N kiadás még írja a régi elemet (döntve, 2026-11-28, a szigorúbb értelmezés).
 - Közvetlenül a contract előtt mentés (0.13). A telepítő naplózza a visszalépési határt, és az ennél régebbire visszalépést megtagadja. Elbukó contract nem állítja meg a forgalmat: riasztás, a következő telepítés újrapróbálja.
 - CI: (a) kiadáskor az új sémán lefut az előző kiadás image-ének füsttesztje és tesztkészlete (kompatibilitási próba); (b) destruktív utasítás csak a contract mappában, `UnusedSince` jelöléssel.
 - Nagy táblák (eladás, tétel, készletmozgás): a DDL kifejezetten `ALGORITHM=INSTANT` vagy `INPLACE, LOCK=NONE` módot kér, hogy zárolás helyett hibát adjon. Karbantartási mód csak online nem végezhető változásnál (pl. elsődleges kulcs cseréje), a kiadás előre jelzi, és az állapotoldalon megjelenik.
@@ -594,7 +594,7 @@ Nyelvek: induláskor angol és magyar; az első öt országmodulhoz igazodva ezu
 - Sorok típusonként (`default`, `invoicing`, `channels`, `feeds`, `ai`, `mail`) és **bérlőnkénti méltányos ütemezéssel** (bérlőnkénti rate limit és párhuzamossági korlát), hogy egy bérlő nagy marketplace-szinkronja ne akassza meg a többiek számlázását.
 - Minden bérlői index `(tenant_id, ...)` kezdetű; a nagy táblák (eladás, tétel, készletmozgás, napló) dátum szerinti archiválási terve a 2.x-ben.
 - Terheléses teszt a pilot előtt: 500 bérlő szintetikus adattal, csúcsidei kassza-forgalom, egyidejű feed-generálás és marketplace-szinkron; a cél-válaszidőket a 0. szakaszban rögzíteni.
-- Mentés: napi teljes és folyamatos binlog-alapú adatbázis-mentés külső helyre, havi visszaállítási próba.
+- Mentés: napi teljes (Mariabackup) és folyamatos binlog-alapú adatbázis-mentés külső helyre, titkosítva (age), havi visszaállítási próba. **Cél: RPO ≤ 5 perc, RTO ≤ 30 perc** (döntve, 2026-11-28; a 0.13 mérése alapján becsült, a valódi VPS-en igazolni kell; `docs/backup.md`).
 
 ## 15. Adatátvitel az 1.x-ből
 
@@ -826,7 +826,7 @@ Alapelv: **egy ügynök = egy modul = egy ág (worktree)**. A modulhatárok (3. 
 | **Payments** | `Payments.Terminal`, SumUp, Stripe Terminal | |
 | **Reports és AI** | Reports, AI | |
 | **DevOps és kiadás** | Docker, CI, frissítő ügynök, állapotoldal, mentés | |
-| **QA és biztonság** | nem fejleszt; review, bérlő-elkülönítés, végponttól végpontig tesztek, biztonsági átnézés; **egy másik AI-ügynök végzi, nem az, amelyik a PR-t írta** (döntve, 2026-11-28) | minden modul PR-jét átnézi beolvasztás előtt |
+| **QA és biztonság** | nem fejleszt; review, bérlő-elkülönítés, végponttól végpontig tesztek, biztonsági átnézés; **egy másik AI-ügynök végzi, nem az, amelyik a PR-t írta**, lehetőleg más szolgáltatótól (pl. OpenCode DeepSeek) (döntve, 2026-11-28) | minden modul PR-jét átnézi beolvasztás előtt |
 
 ### Hullámok (mi mehet párhuzamosan)
 1. **Sorban:** Architekt, majd Core alap (bérlő, felhasználó, Money, modulbetöltő, szerződések). Amíg ez nincs kész, más modul nem indul.
